@@ -1,15 +1,19 @@
 
-public class CombinaisonJoueur extends AbstractCombinaison{
+public class CombinaisonJoueur extends AbstractCombinaison {
 
     public CombinaisonJoueur() {
         super();
     }
 
-    public void ajouterPion(Pion pion, int index) {
-        if (index < 0 || index >= pions.length) {
-            throw new IllegalArgumentException("L'index doit être compris entre 0 et " + (pions.length - 1));
+    protected static void verifierPosition(int position) {
+        if (position < 0 || position >= getDefaultNbPion()) {
+            throw new IllegalArgumentException("La position doit être comprise entre 0 et " + (getDefaultNbPion() - 1));
         }
-        pions[index] = pion;
+    }
+
+    public void ajouterPion(Pion pion, int position) {
+        verifierPosition(position);
+        pions[position] = pion;
     }
 
     public void ajouterPion(Pion pion) {
@@ -22,18 +26,14 @@ public class CombinaisonJoueur extends AbstractCombinaison{
         throw new CombinaisonPleineException();
     }
 
-    public void retirerPion(int index) {
-        if (index < 0 || index >= pions.length) {
-            throw new IllegalArgumentException("L'index doit être compris entre 0 et " + (pions.length - 1));
-        }
-        pions[index] = null;
+    public void retirerPion(int position) {
+        verifierPosition(position);
+        pions[position] = null;
     }
 
-    public Pion getPion(int index) {
-        if (index < 0 || index >= pions.length) {
-            throw new IllegalArgumentException("L'index doit être compris entre 0 et " + (pions.length - 1));
-        }
-        return pions[index];
+    public Pion getPion(int position) {
+        verifierPosition(position);
+        return pions[position];
     }
 
     public boolean contientPion(Pion pion) {
@@ -45,4 +45,20 @@ public class CombinaisonJoueur extends AbstractCombinaison{
         return false;
     }
 
+    public String afficher() {
+        String separteur = "  ";
+        // pas de séparateur après le dernier élément
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < pions.length; i++) {
+            sb.append(pions[i].getStringAffichage());
+            if (i < pions.length - 1) {
+                sb.append(separteur);
+            }
+        }
+        return sb.toString();
+
+
+
+        
+    }
 }

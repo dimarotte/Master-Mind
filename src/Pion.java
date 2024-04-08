@@ -4,20 +4,23 @@ public class Pion {
     private Couleur couleur;
     private static Random random = new Random();
 
+    private static final String REPRESENTATION = "■";
+
     public Pion(Couleur couleur) {
         this.couleur = couleur;
     }
 
     public static Pion random() {
-        return  new Pion(Couleur.values()[random.nextInt(Couleur.values().length)]);
+        Couleur randomColor = Couleur.values()[random.nextInt(Couleur.values().length)];
+        return new Pion(randomColor);
     }
 
     public Couleur getCouleur() {
         return couleur;
     }
 
-    public void afficher() {
-        System.out.println(couleur);
+    public String getStringAffichage() {
+        return couleur.getAnsiString() + REPRESENTATION + couleur.getResetAnsiString();
     }
 
     @Override

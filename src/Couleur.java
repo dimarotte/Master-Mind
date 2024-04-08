@@ -6,6 +6,8 @@ public enum Couleur {
     NOIR,
     BLANC;
 
+    
+
 
     // Affichage avec les couleurs ANSI
     // https://en.wikipedia.org/wiki/ANSI_escape_code
@@ -27,6 +29,29 @@ public enum Couleur {
             default:
                 return "ERREUR";
         }
+    }
+
+    public String getAnsiString() {
+        switch (this) {
+            case ROUGE:
+                return "\u001B[31m";
+            case VERT:
+                return "\u001B[32m";
+            case BLEU:
+                return "\u001B[34m";
+            case JAUNE:
+                return "\u001B[33m";
+            case NOIR:
+                return "\u001B[30m";
+            case BLANC:
+                return "\u001B[37m";
+            default:
+                throw new IllegalArgumentException("Couleur non gérée");
+        }
+    }
+
+    public String getResetAnsiString() {
+        return "\u001B[0m";
     }
 
 }

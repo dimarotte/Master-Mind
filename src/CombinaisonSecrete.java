@@ -1,12 +1,12 @@
 
-public class CombinaisonSecrete extends AbstractCombinaison{
+public class CombinaisonSecrete extends AbstractCombinaison {
 
     public CombinaisonSecrete() {
         super();
         for (int i = 0; i < pions.length; i++) {
             pions[i] = Pion.random();
         }
-    }   
+    }
 
     public ResultatDifficile comparerDifficile(CombinaisonJoueur combinaisonJoueur) {
         int nbBienPlace = 0;
@@ -22,7 +22,7 @@ public class CombinaisonSecrete extends AbstractCombinaison{
     }
 
     public ResultatFacile comparerFacile(CombinaisonJoueur combinaisonJoueur) {
-        ResultatFacile.RESULTAT_PION[] resultats = new ResultatFacile.RESULTAT_PION[NB_PION];
+        ResultatFacile.RESULTAT_PION[] resultats = new ResultatFacile.RESULTAT_PION[pions.length];
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
                 resultats[i] = ResultatFacile.RESULTAT_PION.BIEN_PLACE;
