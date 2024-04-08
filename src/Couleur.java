@@ -1,3 +1,5 @@
+import java.util.EnumMap;
+
 public enum Couleur {
     ROUGE,
     VERT,
@@ -6,52 +8,32 @@ public enum Couleur {
     NOIR,
     BLANC;
 
-    
 
+    private static EnumMap<Couleur, String> ansiMap = new EnumMap<>(Couleur.class);
+    private static final String ANSI_RESET = "\u001B[0m";
+
+    static {
+        ansiMap.put(ROUGE, "\u001B[31m");
+        ansiMap.put(VERT, "\u001B[32m");
+        ansiMap.put(BLEU, "\u001B[34m");
+        ansiMap.put(JAUNE, "\u001B[33m");
+        ansiMap.put(NOIR, "\u001B[30m");
+        ansiMap.put(BLANC, "\u001B[37m");
+    }
 
     // Affichage avec les couleurs ANSI
     // https://en.wikipedia.org/wiki/ANSI_escape_code
     @Override
     public String toString() {
-        switch (this) {
-            case ROUGE:
-                return "\u001B[31m" + "ROUGE" + "\u001B[0m";
-            case VERT:
-                return "\u001B[32m" + "VERT" + "\u001B[0m";
-            case BLEU:
-                return "\u001B[34m" + "BLEU" + "\u001B[0m";
-            case JAUNE:
-                return "\u001B[33m" + "JAUNE" + "\u001B[0m";
-            case NOIR:
-                return "\u001B[30m" + "NOIR" + "\u001B[0m";
-            case BLANC:
-                return "\u001B[37m" + "BLANC" + "\u001B[0m";
-            default:
-                return "ERREUR";
-        }
+        return getAnsiString() + this + getResetAnsiString();
     }
 
     public String getAnsiString() {
-        switch (this) {
-            case ROUGE:
-                return "\u001B[31m";
-            case VERT:
-                return "\u001B[32m";
-            case BLEU:
-                return "\u001B[34m";
-            case JAUNE:
-                return "\u001B[33m";
-            case NOIR:
-                return "\u001B[30m";
-            case BLANC:
-                return "\u001B[37m";
-            default:
-                throw new IllegalArgumentException("Couleur non gérée");
-        }
+        return ansiMap.get(this);
     }
 
     public String getResetAnsiString() {
-        return "\u001B[0m";
+        return ANSI_RESET;
     }
 
 }
