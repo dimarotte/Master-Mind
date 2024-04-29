@@ -26,13 +26,11 @@ public class Main {
         // Initialisation du jeu
 
         // Demander la difficulté
-        menu.menuDifficulte();
+        Menu.DIFFICULTE difficulte = Menu.menuDifficulte();
+        Menu.MODE_JEU menuModeJeu = Menu.menuModeJeu();
+        int nbTentatives = Menu.menuNbTentatives();
 
-        menu.menuModeJeu();
-
-        menu.menuNbTentatives();
-
-        AbstractCombinaison.setDefaultNbPion(menu.menuNbPions());
+        AbstractCombinaison.setDefaultNbPion(Menu.menuNbPions());
         Plateau plateau = new Plateau();
 
         CombinaisonJoueur combinaisonJoueur = new CombinaisonJoueur();
