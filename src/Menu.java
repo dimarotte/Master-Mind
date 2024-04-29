@@ -10,8 +10,8 @@ public class Menu {
         MULTI;
     }
 
-    public static int NB_PIONS_MIN = 4;
-    public static int NB_PIONS_MAX = 8;
+    public static int NB_PIONS_MIN = AbstractCombinaison.NB_PIONS_MIN;
+    public static int NB_PIONS_MAX = AbstractCombinaison.NB_PIONS_MAX;
 
     public static int NB_COULEURS_MIN = 6;
     public static int NB_COULEURS_MAX = 8;
