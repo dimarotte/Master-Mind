@@ -11,4 +11,4 @@ java -cp build Main
 ```
 
 TODO list
-- [ ] Implement the basic structure of the project
+- [ ] reset terminal 

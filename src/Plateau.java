@@ -6,16 +6,18 @@ public class Plateau {
     private CombinaisonSecrete combinaisonSecrete;
     private List<CombinaisonJoueur> combinaisonsJoueur;
     private List<Resultat> resultats;
+    private Menu.DIFFICULTE difficulte ;
 
-    public Plateau() {
+    public Plateau(Menu.DIFFICULTE difficulte) {
         combinaisonSecrete = new CombinaisonSecrete();
         combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier
         resultats = new ArrayList<>();
+        this.difficulte = difficulte;
     }
 
     public void ajouterCombinaisonJoueur(CombinaisonJoueur combinaisonJoueur) {
         combinaisonsJoueur.add(combinaisonJoueur);
-        resultats.add(combinaisonSecrete.comparerDifficile(combinaisonJoueur));
+        resultats.add(combinaisonSecrete.comparer(combinaisonJoueur,difficulte));
     }
 
     public void afficherPlateau() {
@@ -25,5 +27,13 @@ public class Plateau {
                     resultats.get(i).afficher()));
         }
         System.out.println("╰────────────────┴──────────────╯");
+    }
+
+    public boolean estGagne(){
+        return combinaisonsJoueur.get(combinaisonsJoueur.size()-1).equals(combinaisonSecrete);
+    }
+
+    public String solution(){
+        return combinaisonSecrete.afficher();
     }
 }

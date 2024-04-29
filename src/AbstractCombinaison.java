@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 // exception combinaison pleine
 // impossible d'ajouter un nouveau pion
 class CombinaisonPleineException extends RuntimeException {
@@ -20,10 +22,9 @@ class positionCombinaisonException extends RuntimeException {
     }
 }
 
-
 public abstract class AbstractCombinaison {
     private static int NB_PION = 4;
-    
+
     public static final int NB_PIONS_MIN = 4;
     public static final int NB_PIONS_MAX = 5;
 
@@ -36,7 +37,7 @@ public abstract class AbstractCombinaison {
     public AbstractCombinaison() {
         pions = new Pion[NB_PION];
     }
-    
+
     /**
      * Verifies the length of the combination.
      *
@@ -44,8 +45,9 @@ public abstract class AbstractCombinaison {
      * @throws IllegalArgumentException if the length is not within the valid range
      */
     private static void verifierLongueur(int longueur) {
-        if (longueur <NB_PIONS_MIN || longueur > NB_PIONS_MAX) {
-            throw new IllegalArgumentException("La longueur doit être comprise entre " + NB_PIONS_MIN + " et " + NB_PIONS_MAX);
+        if (longueur < NB_PIONS_MIN || longueur > NB_PIONS_MAX) {
+            throw new IllegalArgumentException(
+                    "La longueur doit être comprise entre " + NB_PIONS_MIN + " et " + NB_PIONS_MAX);
         }
     }
 
@@ -67,4 +69,38 @@ public abstract class AbstractCombinaison {
         return sb.toString();
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + Arrays.hashCode(pions);
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (!(obj instanceof AbstractCombinaison))
+            return false;
+        AbstractCombinaison other = (AbstractCombinaison) obj;
+        if (!Arrays.equals(pions, other.pions))
+            return false;
+        return true;
+    }
+
+    public String afficher() {
+        String separteur = "  ";
+        // pas de séparateur après le dernier élément
+        StringBuilder sb = new StringBuilder();
+        for(Pion p : pions) {
+            sb.append(p.afficher());
+            sb.append(separteur);
+        }
+        
+        return sb.toString();
+
+    }
 }

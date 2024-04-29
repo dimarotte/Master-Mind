@@ -20,7 +20,7 @@ public class Main {
         System.out.print("\033[1;30mN\033[0m pour NOIR");
         System.out.println("    \033[1;37mL\033[0m pour BLANC");
 
-        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        resetTerminal();
 
 
         // Initialisation du jeu
@@ -31,19 +31,15 @@ public class Main {
         int nbTentatives = Menu.menuNbTentatives();
 
         AbstractCombinaison.setDefaultNbPion(Menu.menuNbPions());
-        Plateau plateau = new Plateau();
+        Plateau plateau = new Plateau(difficulte);
 
-        CombinaisonJoueur combinaisonJoueur = new CombinaisonJoueur();
-        combinaisonJoueur.ajouterPion(new Pion(Couleur.BLEU));
-        combinaisonJoueur.ajouterPion(new Pion(Couleur.JAUNE));
-        combinaisonJoueur.ajouterPion(new Pion(Couleur.ROUGE));
-        combinaisonJoueur.ajouterPion(new Pion(Couleur.VERT));
-
-        while (true) {
-
-            System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        int tentativesEffectue = 0;
+        boolean estGagne = false;
+        while (tentativesEffectue < nbTentatives && !estGagne) {
+            resetTerminal();
 
             plateau.afficherPlateau();
+            System.out.println("Il vous reste " + Integer.toString(nbTentatives-tentativesEffectue) + " tentatives");
             System.out.println("A vous de jouer:");
             System.out.print("\033[1;31mR\033[0m pour ROUGE");
             System.out.print("   \033[1;32mV\033[0m pour VERT");
@@ -54,7 +50,6 @@ public class Main {
 
             System.out.print("Entrez votre combinaison (par exemple: RVBJ)>");
             String combi = System.console().readLine();
-            System.out.println("Vous avez entré: " + combi);
 
             CombinaisonJoueur combinaisonJoueur2 = new CombinaisonJoueur();
             for (int i = 0; i < combi.length(); i++) {
@@ -83,8 +78,20 @@ public class Main {
                 }
             }
             plateau.ajouterCombinaisonJoueur(combinaisonJoueur2);
-
+            estGagne = plateau.estGagne();
+            tentativesEffectue ++ ;
         }
-
+        if (estGagne){
+            System.out.println("Felicitations !");
+        }
+        else{
+            System.out.println("Dommage la solutions était :" + plateau.solution());
+        }
     }
+
+    private static void resetTerminal(){
+        System.out.println("\n\n\n");
+        System.out.print("\033[H\033[2J");
+    }
+
 }

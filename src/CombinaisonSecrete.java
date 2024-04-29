@@ -8,7 +8,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         }
     }
 
-    public ResultatDifficile comparerDifficile(CombinaisonJoueur combinaisonJoueur) {
+    private ResultatDifficile comparerDifficile(CombinaisonJoueur combinaisonJoueur) {
         int nbBienPlace = 0;
         int nbMalPlace = 0;
         for (int i = 0; i < pions.length; i++) {
@@ -21,7 +21,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         return new ResultatDifficile(nbBienPlace, nbMalPlace);
     }
 
-    public ResultatFacile comparerFacile(CombinaisonJoueur combinaisonJoueur) {
+    private ResultatFacile comparerFacile(CombinaisonJoueur combinaisonJoueur) {
         ResultatFacile.RESULTAT_PION[] resultats = new ResultatFacile.RESULTAT_PION[pions.length];
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
@@ -33,6 +33,15 @@ public class CombinaisonSecrete extends AbstractCombinaison {
             }
         }
         return new ResultatFacile(resultats);
+    }
+
+    public Resultat comparer(CombinaisonJoueur combinaisonJoueur, Menu.DIFFICULTE difficulte) {
+        if (difficulte == Menu.DIFFICULTE.FACILE) {
+            return comparerFacile(combinaisonJoueur);
+        }
+        else {
+            return comparerDifficile(combinaisonJoueur);
+        }
     }
 
     public boolean contientPion(Pion pion) {
