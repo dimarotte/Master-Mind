@@ -1,33 +1,34 @@
-// public class Jeu {
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.util.HashMap;
 
-//     public enum ModeJeu {
-//         FACILE,
-//         DIFFICILE;
-//     }
 
-//     private ModeJeu modeJeu;
+public class Jeu {
 
-//     public void setDifficulte(ModeJeu modeJeu) {
-//         this.modeJeu = modeJeu;
+    private HashMap<String, Plateau> plateaux;
 
-//         switch (modeJeu) {
-//             case FACILE:
-//                 AbstractCombinaison.setDefaultNbPion(4);
-//                 Resultat.setMode(ModeJeu.FACILE);
-//                 break;
-//             case DIFFICILE:
-//                 AbstractCombinaison.setDefaultNbPion(5);
-//                 Resultat.setMode(ModeJeu.DIFFICILE);
-//                 break;
-//         }
-//     }
 
-//     // demander la difficulté (facile ou difficile)
-//     // choisir une combinaison secrète
-//     // tant que le joueur n'a pas trouvé la combinaison secrète
-//     //     demander une combinaison au joueur
-//     //     comparer la combinaison du joueur avec la combinaison secrète
-//     //     afficher le résultat
-//     // afficher un message de félicitation
-    
-// }
+    public Jeu() {
+        plateaux = new HashMap<>();
+    }
+
+
+    public void sauvegarder(String nomSauvegarde) {
+        // sauvegarder le plateau dans un fichier
+
+        try {
+            FileOutputStream f = new FileOutputStream(new File(nomSauvegarde + ".txt"));
+            ObjectOutputStream o = new ObjectOutputStream(f);
+
+            // Write objects to file
+            o.writeObject(plateaux);
+
+            o.close();
+            f.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
