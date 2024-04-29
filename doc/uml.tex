@@ -1,0 +1,94 @@
+%
+% Diagramme de classes UML
+% Couleur, Pion, Resultat, ResultatFacil, ResultatDifficile, Plateau, Joueur, AbstractCombinaison, CombinaisonJoueur, CombinaisonSecrete
+
+% Compilation:  pdflatex uml.tex
+
+
+\documentclass{article}
+\usepackage{tikz-uml}
+
+
+\begin{document}
+
+%    \begin{tikzpicture}
+%        \umlclass{DDD}{
+%            + n : uint \\
+%            \umlstatic{-- i : int} \\
+%            \# r : const float
+%        }{
+%            + setA(i : int) : void \\
+%            \umlvirt{\# getA() : A}
+%        }
+%    \end{tikzpicture}
+
+    % Enumération Couleur
+    \begin{tikzpicture}
+        \umlclass[type=enum]{Couleur}{
+            + ROUGE \\
+            + VERT \\
+            + BLEU \\
+            + JAUNE \\
+            + NOIR \\
+            + BLANC
+        }{
+            + toString() : String
+        }
+    \end{tikzpicture}
+
+    % Classe Pion
+    \begin{tikzpicture}
+        \umlclass{Pion}{
+            - couleur : Couleur
+        }{
+            + Pion(couleur : Couleur) \\
+            + getCouleur() : Couleur \\
+            \umlstatic{+ random() : Pion}
+            + toString() : String
+        }
+    \end{tikzpicture}
+
+    % Classe AbstractCombinaison
+    \begin{tikzpicture}
+        \umlclass[type=abstract]{AbstractCombinaison}{
+            % attributs statiques
+            \umlstatic{+ NB\_PIONS\_MIN : int} \\
+            \umlstatic{+ NB\_PIONS\_MAX : int} \\
+
+            % attributs statiques protégés
+            \umlstatic{\# NB_PIONS : int} \\
+
+            % attributs
+            - pions : Pion[]
+        }{
+            % méthodes
+            + AbstractCombinaison() \\
+
+            % méthodes abstraites
+
+            % méthodes protégées
+
+            % méthodes statiques
+            \umlstatic{+ setDefaultNbPion(nbPions : int) : void} \\
+            \umlstatic{+ getDefaultNbPion() : int} \\
+            \umlstatic{-- verifierLongueur(int longueur) : void} \\
+        }
+
+        \umlclass{CombinaisonJoueur}{
+        }{
+            + CombinaisonJoueur() \\
+            + ajouterPion(pion : Pion) : void \\
+            + ajouterPion(pion : Pion, position : int) : void \\
+            + retirerPion(position : int) : void \\
+            + getPion(position : int) : Pion \\
+        }
+
+        \umlinherit{CombinaisonJoueur}{AbstractCombinaison}
+
+        \umlclass{CombinaisonSecrete}{
+        }{
+            + CombinaisonSecrete() \\
+            + generer() : void \\
+        }
+    \end{tikzpicture}
+\end{document}

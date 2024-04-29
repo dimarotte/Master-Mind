@@ -1,16 +1,17 @@
 import java.util.Random;
+import static java.util.Objects.requireNonNull;
 
 public class Pion {
     private Couleur couleur;
     private static Random random = new Random();
 
-    private static final String REPRESENTATION = "■";
+    private static final String REPRESENTATION = "●";
 
     public Pion(Couleur couleur) {
-        this.couleur = couleur;
+        this.couleur = requireNonNull(couleur);
     }
 
-    public static Pion random() {
+    public static Pion aleatoire() {
         Couleur randomColor = Couleur.values()[random.nextInt(Couleur.values().length)];
         return new Pion(randomColor);
     }
@@ -19,7 +20,7 @@ public class Pion {
         return couleur;
     }
 
-    public String getStringAffichage() {
+    public String afficher() {
         return couleur.getAnsiString() + REPRESENTATION + couleur.getResetAnsiString();
     }
 

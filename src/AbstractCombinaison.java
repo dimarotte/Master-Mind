@@ -22,7 +22,7 @@ class positionCombinaisonException extends RuntimeException {
 
 
 public abstract class AbstractCombinaison {
-    private static int NB_PION; //TODO : changer en private en passant par un getter
+    private static int NB_PION = 4;
     
     public static final int NB_PIONS_MIN = 4;
     public static final int NB_PIONS_MAX = 5;

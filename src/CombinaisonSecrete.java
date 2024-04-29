@@ -4,7 +4,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
     public CombinaisonSecrete() {
         super();
         for (int i = 0; i < pions.length; i++) {
-            pions[i] = Pion.random();
+            pions[i] = Pion.aleatoire();
         }
     }
 
@@ -14,7 +14,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
                 nbBienPlace++;
-            } else if (combinaisonJoueur.contientPion(pions[i])) {
+            } else if (contientPion(combinaisonJoueur.getPion(i))) {
                 nbMalPlace++;
             }
         }
@@ -26,12 +26,21 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
                 resultats[i] = ResultatFacile.RESULTAT_PION.BIEN_PLACE;
-            } else if (combinaisonJoueur.contientPion(pions[i])) {
+            } else if (contientPion(combinaisonJoueur.getPion(i))) {
                 resultats[i] = ResultatFacile.RESULTAT_PION.MAL_PLACE;
             } else {
                 resultats[i] = ResultatFacile.RESULTAT_PION.NON_PLACE;
             }
         }
         return new ResultatFacile(resultats);
+    }
+
+    public boolean contientPion(Pion pion) {
+        for (Pion p : pions) {
+            if (p != null && p.equals(pion)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

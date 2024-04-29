@@ -7,7 +7,7 @@ public class ResultatDifficile implements Resultat{
         this.nbMalPlace = nbMalPlace;
     }
 
-    public void afficherResultat() {
-        System.out.println("Bien placés : " + nbBienPlace + " - Mal placés : " + nbMalPlace);
+    public String afficher() {
+        return "B : " + nbBienPlace + " M : " + nbMalPlace;
     }
 }

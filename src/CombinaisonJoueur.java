@@ -36,29 +36,16 @@ public class CombinaisonJoueur extends AbstractCombinaison {
         return pions[position];
     }
 
-    public boolean contientPion(Pion pion) {
-        for (Pion p : pions) {
-            if (p != null && p.equals(pion)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public String afficher() {
         String separteur = "  ";
         // pas de séparateur après le dernier élément
         StringBuilder sb = new StringBuilder();
-        for(int i = 0; i < pions.length; i++) {
-            sb.append(pions[i].getStringAffichage());
-            if (i < pions.length - 1) {
-                sb.append(separteur);
-            }
+        for(Pion p : pions) {
+            sb.append(p.afficher());
+            sb.append(separteur);
         }
+        
         return sb.toString();
 
-
-
-        
     }
 }

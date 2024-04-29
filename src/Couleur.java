@@ -9,7 +9,7 @@ public enum Couleur {
     BLANC;
 
 
-    private static EnumMap<Couleur, String> ansiMap = new EnumMap<>(Couleur.class);
+    private static final EnumMap<Couleur, String> ansiMap = new EnumMap<>(Couleur.class);
     private static final String ANSI_RESET = "\u001B[0m";
 
     static {
@@ -21,11 +21,22 @@ public enum Couleur {
         ansiMap.put(BLANC, "\u001B[37m");
     }
 
+    private static final EnumMap<Couleur, String> representationMap = new EnumMap<>(Couleur.class);
+
+    static {
+        representationMap.put(ROUGE, "R");
+        representationMap.put(VERT, "V");
+        representationMap.put(BLEU, "B");
+        representationMap.put(JAUNE, "J");
+        representationMap.put(NOIR, "N");
+        representationMap.put(BLANC, "L");
+    }
+
     // Affichage avec les couleurs ANSI
     // https://en.wikipedia.org/wiki/ANSI_escape_code
     @Override
     public String toString() {
-        return getAnsiString() + this + getResetAnsiString();
+        return getAnsiString() + "this" + getResetAnsiString();
     }
 
     public String getAnsiString() {
@@ -36,4 +47,7 @@ public enum Couleur {
         return ANSI_RESET;
     }
 
+    public String getShortRepresentation() {
+        return representationMap.get(this);
+    }
 }
