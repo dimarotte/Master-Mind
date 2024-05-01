@@ -1,0 +1,59 @@
+% Diagramme de classes UML
+% Faire ENTRE au question pendant la compilation
+% Compilation:  pdflatex uml.tex
+
+% Documentation UML en LaTeX: https://perso.ensta-paris.fr/%7Ekielbasi/tikzuml/var/files/doc/tikzumlmanual.pdf
+
+
+\documentclass{article}
+\usepackage{tikz-uml}
+
+
+\begin{document}
+
+%    \begin{tikzpicture}
+%        \umlclass{DDD}{
+%            + n : uint \\
+%            \umlstatic{-- i : int} \\
+%            \# r : const float
+%        }{
+%            + setA(i : int) : void \\
+%            \umlvirt{\# getA() : A}
+%        }
+%    \end{tikzpicture}
+
+    \begin{tikzpicture}
+        \umlclass[type=abstract]{AbstractCombinaison}{
+            \# pions : Pion[] \\
+        }{
+            + AbstractCombinaison(int longueur) \\
+            \umlstatic{verifierLongueur(int longueur) : void} \\
+            \# verifierPosition(int position) : void \\
+            + toString() : String  \\
+            + hashCode() : int  \\
+            + equals(Object obj) : boolean
+        }
+
+        \umlclass[y=-5]{CombinaisonJoueur}{
+        }{
+            + CombinaisonJoueur(Couleur[] couleurs) \\
+            + getPions() : Pion[] % TODO : A voir si on garde
+        }
+
+        % héritage
+        \umlinherit{CombinaisonJoueur}{AbstractCombinaison}
+
+        \umlclass[x=6, y=-12]{CombinaisonSecrete}{
+        }{
+            + CombinaisonSecrete(int longueur) \\
+            + comparerDifficile(CombinaisonJoueur combinaisonJoueur) : ResultatDifficile \\
+            + comparerFacile(CombinaisonJoueur combinaisonJoueur) : ResultatFacile \\
+            + comparer(CombinaisonJoueur combinaisonJoueur,  Menu.DIFFICULTE difficulte) : Resultat
+            + contientPion(Pion pion) : boolean
+        }
+
+        \umlinherit{CombinaisonSecrete}{AbstractCombinaison}
+
+
+    \end{tikzpicture}
+\end{document}
