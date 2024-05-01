@@ -25,8 +25,8 @@ public class Plateau {
         int longueurCombinaison;
         int longueurResultat;
         if (!combinaisonsJoueur.isEmpty()) {
-            longueurCombinaison = 2 + combinaisonsJoueur.getFirst().pions.length * 3 - 2;
-            longueurResultat = resultats.getFirst().longueurTexte();
+            longueurCombinaison = 2 + combinaisonsJoueur.get(0).pions.length * 3 - 2;
+            longueurResultat = resultats.get(0).longueurTexte();
         } else {
             longueurCombinaison = 14;
             longueurResultat = 12;

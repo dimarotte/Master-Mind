@@ -43,8 +43,8 @@ public class Jeu {
 
                     // Nouvelle partie
                     Partie partie = new Partie(joueurs, difficulte, nbPions, nbCouleurs, nbTentatives);
-                    scores = partie.jouer();
-                    updateScores(scores);
+                    HashMap<String,Integer> score = partie.jouer();
+                    updateScores(score);
                     break;
                 case 2: // Charger une partie
                     break;
