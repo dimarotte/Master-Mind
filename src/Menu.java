@@ -1,22 +1,25 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 public class Menu {
 
     public static enum DIFFICULTE {
-        FACILE,
-        DIFFICILE;
+        FACILE, DIFFICILE;
     }
 
-    public static enum MODE_JEU {
-        SOLO,
-        MULTI;
-    }
+//    public static enum MODE_JEU {
+//        SOLO, MULTI;
+//    }
 
     public static int NB_PIONS_MIN = AbstractCombinaison.NB_PIONS_MIN;
     public static int NB_PIONS_MAX = AbstractCombinaison.NB_PIONS_MAX;
 
     public static int NB_COULEURS_MIN = 6;
-    public static int NB_COULEURS_MAX = 8;
+    public static int NB_COULEURS_MAX = Couleur.values().length;
 
-    public static int NB_TENTATIVES_MAX = 10;
+    public static int NB_TENTATIVES_MAX_MIN = 1;
+    public static int NB_TENTATIVES_MAX_MAX = 20;
 
     private static int saisirEntier(int min, int max) {
         int choix = -1;
@@ -32,6 +35,19 @@ public class Menu {
         return choix;
     }
 
+    private static String saisirChaineNonVide() {
+        String chaine = "";
+        while (chaine.isEmpty()) {
+            chaine = System.console().readLine();
+        }
+        return chaine;
+    }
+
+    public static void resetTerminal() {
+        System.out.println("\n\n\n");
+        System.out.print("\033[H\033[2J");
+    }
+
     public static DIFFICULTE menuDifficulte() {
         System.out.println("Choisissez la difficulté :");
         System.out.println("1 - Facile");
@@ -40,46 +56,122 @@ public class Menu {
         return choix == 1 ? DIFFICULTE.FACILE : DIFFICULTE.DIFFICILE;
     }
 
-    public static MODE_JEU menuModeJeu() {
-        System.out.println("Choisissez le mode de jeu :");
-        System.out.println("1 - Solo");
-        System.out.println("2 - Multijoueur");
-        int choix = saisirEntier(1, 2);
-        return choix == 1 ? MODE_JEU.SOLO : MODE_JEU.MULTI;
-    }
+//    public static MODE_JEU menuModeJeu() {
+//        System.out.println("Choisissez le mode de jeu :");
+//        System.out.println("1 - Solo");
+//        System.out.println("2 - Multijoueur");
+//        int choix = saisirEntier(1, 2);
+//        return choix == 1 ? MODE_JEU.SOLO : MODE_JEU.MULTI;
+//    }
 
     public static int menuNbPions() {
         System.out.println("Choisissez le nombre de pions :");
-        System.out.println("4 - 4 pions");
-        System.out.println("5 - 5 pions");
-        System.out.println("6 - 6 pions");
-        System.out.println("7 - 7 pions");
-        System.out.println("8 - 8 pions");
+        for (int i = NB_PIONS_MIN; i <= NB_PIONS_MAX; i++) {
+            System.out.println(i + " - " + i + " pions");
+        }
         return saisirEntier(NB_PIONS_MIN, NB_PIONS_MAX);
     }
 
     public static int menuNbCouleurs() {
         System.out.println("Choisissez le nombre de couleurs :");
-        System.out.println("6 - 6 couleurs");
-        System.out.println("7 - 7 couleurs");
-        System.out.println("8 - 8 couleurs");
+        for (int i = NB_COULEURS_MIN; i <= NB_COULEURS_MAX; i++) {
+            System.out.println(i + " - " + i + " couleurs");
+        }
         return saisirEntier(NB_COULEURS_MIN, NB_COULEURS_MAX);
     }
 
     public static int menuNbTentatives() {
-        System.out.println("Choisissez le nombre de tentatives :");
-        return saisirEntier(1, NB_TENTATIVES_MAX);
+        System.out.println("Choisissez le nombre de tentatives maximum :");
+        return saisirEntier(NB_TENTATIVES_MAX_MIN, NB_TENTATIVES_MAX_MAX);
     }
 
     public static int afficherMenu() {
-        System.out.println("Bienvenue dans le jeu Mastermind !");
-        System.out.println("====================================");
+        System.out.println("================ Mastermind ====================");
         System.out.println("1 - Jouer");
-        System.out.println("2 - Règles du jeu");
-        System.out.println("3 - Quitter");
+        System.out.println("2 - Charger une partie");
+        System.out.println("3 - Sauvegarder la partie actuelle");
+        System.out.println("4 - Paramètres de jeu");
+        System.out.println("5 - Quitter");
 
-        int choix = saisirEntier(1, 3);
+        int choix = saisirEntier(1, 5);
         return choix;
     }
 
+    public static void afficherScore(HashMap<String, Integer> scores) {
+
+        if (scores.isEmpty()) {
+            return;
+        }
+
+        Menu.resetTerminal();
+        System.out.println("================ Score =========================");
+        for (String joueur : scores.keySet()) {
+            System.out.println(joueur + " : " + scores.get(joueur) + " points");
+        }
+    }
+
+    public static String[] menuNomsJoueurs() {
+
+        List<String> nomsJoueurs = new ArrayList<>();
+
+        System.out.print("Entrez le nom du premier joueur : ");
+        String joueur1 = saisirChaineNonVide();
+        nomsJoueurs.add(joueur1);
+
+        while (true) {
+            System.out.print("Entrez le nom du " + (nomsJoueurs.size() + 1) + "e joueur (ou appuyez sur Entrée pour terminer) : ");
+            String nomJoueur = System.console().readLine();
+            if (nomJoueur.isEmpty()) {
+                break;
+            }
+            nomsJoueurs.add(nomJoueur);
+        }
+
+        return nomsJoueurs.toArray(new String[0]);
+    }
+
+    public static Couleur[] choisirCombinaison(int nbCouleurs, int nbPions) {
+        for (int i = 0; i < nbCouleurs; i++) {
+            System.out.println(Couleur.values()[i].getShortRepresentation() + " - " + Couleur.values()[i].getAnsiString() + Couleur.values()[i].getNom() + Couleur.values()[i].getResetAnsiString());
+        }
+
+        System.out.println("S : Sauvegarder la partie");
+        System.out.println("Q : Quitter la partie");
+
+        // TODO : Améliorer l'affichage en faisant 2/3 colonnes
+
+        System.out.print("Choisissez " + nbPions + " couleurs : ");
+
+        String choix;
+        while (true) {
+            choix = System.console().readLine().toUpperCase();
+            if (choix.length() != nbPions) {
+                System.out.println("Veuillez saisir " + nbPions + " couleurs.");
+                System.out.print("Choisissez " + nbPions + " couleurs : ");
+            } else if (!couleursValide(choix, nbCouleurs)) {
+                System.out.println("Couleur non valide");
+                System.out.print("Choisissez " + nbPions + " couleurs : ");
+
+            } else {
+                break;
+            }
+        }
+
+        Couleur[] couleurs = new Couleur[nbPions];
+        for (int i = 0; i < nbPions; i++) {
+            couleurs[i] = Couleur.fromShortRepresentation(String.valueOf(choix.charAt(i)));
+        }
+
+        return couleurs;
+    }
+
+    private static boolean couleursValide(String combinaisonLettre, int nbCouleurs) {
+        for (int i = 0; i < combinaisonLettre.length(); i++) {
+            Couleur couleur = Couleur.fromShortRepresentation(String.valueOf(combinaisonLettre.charAt(i)));
+            if (couleur == null || couleur.ordinal() >= nbCouleurs) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

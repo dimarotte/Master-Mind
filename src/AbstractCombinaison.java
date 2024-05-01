@@ -1,41 +1,14 @@
 import java.util.Arrays;
 
-// exception combinaison pleine
-// impossible d'ajouter un nouveau pion
-class CombinaisonPleineException extends RuntimeException {
-    public CombinaisonPleineException(String message) {
-        super(message);
-    }
-
-    public CombinaisonPleineException() {
-        super("Impossible d'ajouter un nouveau pion");
-    }
-}
-
-class positionCombinaisonException extends RuntimeException {
-    public positionCombinaisonException(String message) {
-        super(message);
-    }
-
-    public positionCombinaisonException() {
-        super("La position doit être compris entre 0 et " + (AbstractCombinaison.getDefaultNbPion() - 1));
-    }
-}
-
 public abstract class AbstractCombinaison {
-    private static int NB_PION = 4;
-
     public static final int NB_PIONS_MIN = 4;
     public static final int NB_PIONS_MAX = 5;
 
     protected Pion[] pions;
 
-    /**
-     * La classe AbstractCombinaison représente une combinaison abstraite de pions.
-     * Elle sert de classe de base pour les types spécifiques de combinaisons.
-     */
-    public AbstractCombinaison() {
-        pions = new Pion[NB_PION];
+    public AbstractCombinaison(int longueur) {
+        verifierLongueur(longueur);
+        pions = new Pion[longueur];
     }
 
     /**
@@ -51,13 +24,10 @@ public abstract class AbstractCombinaison {
         }
     }
 
-    public static void setDefaultNbPion(int nbPion) {
-        verifierLongueur(nbPion);
-        NB_PION = nbPion;
-    }
-
-    public static int getDefaultNbPion() {
-        return NB_PION;
+    protected void verifierPosition(int position) {
+        if (position < 0 || position >= pions.length) {
+            throw new IllegalArgumentException("La position doit être comprise entre 0 et " + (pions.length - 1));
+        }
     }
 
     @Override
@@ -95,11 +65,14 @@ public abstract class AbstractCombinaison {
         String separteur = "  ";
         // pas de séparateur après le dernier élément
         StringBuilder sb = new StringBuilder();
-        for(Pion p : pions) {
+        for (Pion p : pions) {
             sb.append(p.afficher());
             sb.append(separteur);
         }
-        
+
+        // Supprimer le dernier séparateur
+        sb.delete(sb.length() - separteur.length(), sb.length());
+
         return sb.toString();
 
     }

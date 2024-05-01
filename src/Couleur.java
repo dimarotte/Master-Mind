@@ -1,13 +1,11 @@
 import java.util.EnumMap;
 
 public enum Couleur {
-    ROUGE,
-    VERT,
-    BLEU,
-    JAUNE,
-    NOIR,
-    BLANC;
+    ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC;
 
+
+    // Affichage avec les couleurs ANSI
+    // https://en.wikipedia.org/wiki/ANSI_escape_code
 
     private static final EnumMap<Couleur, String> ansiMap = new EnumMap<>(Couleur.class);
     private static final String ANSI_RESET = "\u001B[0m";
@@ -32,11 +30,15 @@ public enum Couleur {
         representationMap.put(BLANC, "L");
     }
 
-    // Affichage avec les couleurs ANSI
-    // https://en.wikipedia.org/wiki/ANSI_escape_code
-    @Override
-    public String toString() {
-        return getAnsiString() + "this" + getResetAnsiString();
+    private static final EnumMap<Couleur, String> representationNomMap = new EnumMap<>(Couleur.class);
+
+    static {
+        representationNomMap.put(ROUGE, "Rouge");
+        representationNomMap.put(VERT, "Vert");
+        representationNomMap.put(BLEU, "Bleu");
+        representationNomMap.put(JAUNE, "Jaune");
+        representationNomMap.put(NOIR, "Noir");
+        representationNomMap.put(BLANC, "Blanc");
     }
 
     public String getAnsiString() {
@@ -49,5 +51,18 @@ public enum Couleur {
 
     public String getShortRepresentation() {
         return representationMap.get(this);
+    }
+
+    public String getNom() {
+        return representationNomMap.get(this);
+    }
+
+    public static Couleur fromShortRepresentation(String shortRepresentation) {
+        for (Couleur couleur : values()) {
+            if (couleur.getShortRepresentation().equals(shortRepresentation)) {
+                return couleur;
+            }
+        }
+        return null;
     }
 }

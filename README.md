@@ -7,8 +7,9 @@ javac -d build src/*.java
 # Run
 
 ```bash
-java -cp build Main
+java -cp build Jeu
 ```
 
 TODO list
-- [ ] reset terminal 
+- [ ] algo verif mode DIFFICIL
+- Sauveagrder et recharger les parties

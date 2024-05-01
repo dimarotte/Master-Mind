@@ -1,16 +1,14 @@
 import java.util.EnumMap;
 
-public class ResultatFacile implements Resultat{
+public class ResultatFacile implements Resultat {
 
     private static final String stringSeparteur = "  ";
 
     public enum RESULTAT_PION {
-        BIEN_PLACE,
-        MAL_PLACE,
-        NON_PLACE
+        BIEN_PLACE, MAL_PLACE, NON_PLACE
     }
 
-    private static final EnumMap <RESULTAT_PION, String> affichage = new EnumMap<>(RESULTAT_PION.class);
+    private static final EnumMap<RESULTAT_PION, String> affichage = new EnumMap<>(RESULTAT_PION.class);
 
     static {
         affichage.put(RESULTAT_PION.BIEN_PLACE, "✔");
@@ -18,7 +16,7 @@ public class ResultatFacile implements Resultat{
         affichage.put(RESULTAT_PION.NON_PLACE, "✘");
     }
 
-    private static final EnumMap <RESULTAT_PION, String> couleur = new EnumMap<>(RESULTAT_PION.class);
+    private static final EnumMap<RESULTAT_PION, String> couleur = new EnumMap<>(RESULTAT_PION.class);
 
     static {
         couleur.put(RESULTAT_PION.BIEN_PLACE, "\033[1;32m");
@@ -27,7 +25,7 @@ public class ResultatFacile implements Resultat{
     }
 
     private static final String ANSI_RESET = "\u001B[0m"; //TODO : à mettre dans Couleur
-    
+
     private RESULTAT_PION[] resultats;
 
     public ResultatFacile(RESULTAT_PION[] resultats) {
@@ -42,6 +40,12 @@ public class ResultatFacile implements Resultat{
             sb.append(ANSI_RESET);
             sb.append(stringSeparteur);
         }
+        // Supprimer le dernier séparateur
+        sb.delete(sb.length() - stringSeparteur.length(), sb.length());
         return sb.toString();
+    }
+
+    public int longueurTexte() {
+        return resultats.length * (stringSeparteur.length() + 1) - stringSeparteur.length();
     }
 }

@@ -1,4 +1,5 @@
 import java.util.Random;
+
 import static java.util.Objects.requireNonNull;
 
 public class Pion {
@@ -14,10 +15,6 @@ public class Pion {
     public static Pion aleatoire() {
         Couleur randomColor = Couleur.values()[random.nextInt(Couleur.values().length)];
         return new Pion(randomColor);
-    }
-
-    public Couleur getCouleur() {
-        return couleur;
     }
 
     public String afficher() {

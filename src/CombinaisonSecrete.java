@@ -1,8 +1,8 @@
 
 public class CombinaisonSecrete extends AbstractCombinaison {
 
-    public CombinaisonSecrete() {
-        super();
+    public CombinaisonSecrete(int longueur) {
+        super(longueur);
         for (int i = 0; i < pions.length; i++) {
             pions[i] = Pion.aleatoire();
         }

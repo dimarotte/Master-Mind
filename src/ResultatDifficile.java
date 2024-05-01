@@ -1,4 +1,4 @@
-public class ResultatDifficile implements Resultat{
+public class ResultatDifficile implements Resultat {
     private int nbBienPlace;
     private int nbMalPlace;
 
@@ -9,5 +9,9 @@ public class ResultatDifficile implements Resultat{
 
     public String afficher() {
         return "B : " + nbBienPlace + " M : " + nbMalPlace;
+    }
+
+    public int longueurTexte() {
+        return 2 * 5 + 1;
     }
 }

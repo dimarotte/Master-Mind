@@ -6,34 +6,78 @@ public class Plateau {
     private CombinaisonSecrete combinaisonSecrete;
     private List<CombinaisonJoueur> combinaisonsJoueur;
     private List<Resultat> resultats;
-    private Menu.DIFFICULTE difficulte ;
+    private Menu.DIFFICULTE difficulte;
 
-    public Plateau(Menu.DIFFICULTE difficulte) {
-        combinaisonSecrete = new CombinaisonSecrete();
-        combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier
+    public Plateau(Menu.DIFFICULTE difficulte, CombinaisonSecrete combinaisonSecrete) {
+        this.combinaisonSecrete = combinaisonSecrete;
+        combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier or Array
         resultats = new ArrayList<>();
         this.difficulte = difficulte;
     }
 
     public void ajouterCombinaisonJoueur(CombinaisonJoueur combinaisonJoueur) {
         combinaisonsJoueur.add(combinaisonJoueur);
-        resultats.add(combinaisonSecrete.comparer(combinaisonJoueur,difficulte));
+        resultats.add(combinaisonSecrete.comparer(combinaisonJoueur, difficulte));
     }
 
     public void afficherPlateau() {
-        System.out.println("╭─ Tentatives ───┬─ Résultats ──╮");
-        for (int i = 0; i < combinaisonsJoueur.size(); i++) {
-            System.out.println(String.format("│ %d %s │ %s │", (i + 1), combinaisonsJoueur.get(i).afficher(),
-                    resultats.get(i).afficher()));
+
+        int longueurCombinaison;
+        int longueurResultat;
+        if (!combinaisonsJoueur.isEmpty()) {
+            longueurCombinaison = 2 + combinaisonsJoueur.getFirst().pions.length * 3 - 2;
+            longueurResultat = resultats.getFirst().longueurTexte();
+        } else {
+            longueurCombinaison = 14;
+            longueurResultat = 12;
         }
-        System.out.println("╰────────────────┴──────────────╯");
+
+        System.out.print("╭─ Tentatives ");
+        for (int i = 0; i < longueurCombinaison - 12; i++) {
+            System.out.print("─");
+        }
+        System.out.print("─┬─ Résultats ");
+        for (int i = 0; i < longueurResultat - 10; i++) {
+            System.out.print("─");
+        }
+        System.out.println("╮");
+
+        for (int i = 0; i < combinaisonsJoueur.size(); i++) {
+            System.out.printf("│ %d %s │ %s │%n", (i + 1), combinaisonsJoueur.get(i).afficher(),
+                    resultats.get(i).afficher());
+        }
+
+        System.out.print("╰─");
+        for (int i = 0; i < longueurCombinaison; i++) {
+            System.out.print("─");
+        }
+        System.out.print("─┴─");
+        for (int i = 0; i < longueurResultat; i++) {
+            System.out.print("─");
+        }
+        System.out.println("─╯");
     }
 
-    public boolean estGagne(){
-        return combinaisonsJoueur.get(combinaisonsJoueur.size()-1).equals(combinaisonSecrete);
+    public boolean estGagne() {
+        for (AbstractCombinaison combinaisonJoueur : combinaisonsJoueur) {
+            if (combinaisonSecrete.equals(combinaisonJoueur)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public String solution(){
+    public String solution() {
         return combinaisonSecrete.afficher();
     }
+
+    public int getScore() {
+        return combinaisonsJoueur.size();
+    }
+
+    public int getNbTentatives() {
+        return combinaisonsJoueur.size();
+    }
 }
+
+
