@@ -12,4 +12,5 @@ java -cp build Jeu
 
 TODO list
 - [ ] algo verif mode DIFFICIL
-- Sauveagrder et recharger les parties
+- [ ] Sauveagrder et recharger les parties
+- [ ] Supprimer le code mort
