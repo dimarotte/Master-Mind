@@ -11,6 +11,6 @@ java -cp build Jeu
 ```
 
 TODO list
-- [ ] algo verif mode DIFFICIL
+- [ ] algo verif mode DIFFICIL ne fonctionne pas
 - [ ] Sauveagrder et recharger les parties
 - [ ] Supprimer le code mort
