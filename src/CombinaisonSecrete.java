@@ -1,10 +1,10 @@
 
 public class CombinaisonSecrete extends AbstractCombinaison {
 
-    public CombinaisonSecrete(int longueur) {
+    public CombinaisonSecrete(int longueur, int nbCouleurs) {
         super(longueur);
         for (int i = 0; i < pions.length; i++) {
-            pions[i] = Pion.aleatoire();
+            pions[i] = Pion.aleatoire(nbCouleurs);
         }
     }
 
@@ -57,7 +57,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         for (int i = 0; i < pions.length; i++) {
             if (pions[i] != null && pions[i].equals(combinaisonJoueur.getPion(index)) && !pions[i].equals(combinaisonJoueur.getPion(i)) ) {
                 for (int j = 0; j < index; j++) {
-                    if(contientPion(combinaisonJoueur, j)) {
+                    if(combinaisonJoueur.getPion(index).getCouleur() == combinaisonJoueur.getPion(j).getCouleur() && contientPion(combinaisonJoueur, j)) {
                         return false;
                     }
                 }

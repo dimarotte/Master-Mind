@@ -21,7 +21,7 @@ public class Partie {
         this.nbCouleurs = nbCouleurs;
         this.nbTentatives = nbTentatives;
 
-        combinaisonSecrete = new CombinaisonSecrete(nbPions);
+        combinaisonSecrete = new CombinaisonSecrete(nbPions, nbCouleurs);
     }
 
     public HashMap<String, Integer> jouer() {

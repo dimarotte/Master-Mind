@@ -12,8 +12,8 @@ public class Pion {
         this.couleur = requireNonNull(couleur);
     }
 
-    public static Pion aleatoire() {
-        Couleur randomColor = Couleur.values()[random.nextInt(Couleur.values().length)];
+    public static Pion aleatoire(int nbCouleurs) {
+        Couleur randomColor = Couleur.values()[random.nextInt(nbCouleurs)];
         return new Pion(randomColor);
     }
 
@@ -37,5 +37,9 @@ public class Pion {
     @Override
     public int hashCode() {
         return couleur.hashCode();
+    }
+
+    public Couleur getCouleur() {
+        return couleur;
     }
 }
