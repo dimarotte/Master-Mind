@@ -3,6 +3,7 @@ import java.util.HashMap;
 import static java.util.Objects.requireNonNull;
 
 
+
 public class Partie {
 
     private CombinaisonSecrete combinaisonSecrete;
@@ -31,7 +32,7 @@ public class Partie {
 
             while (plateau.getNbTentatives() < nbTentatives && !plateau.estGagne()) {
                 Menu.resetTerminal();
-                if (joueur.length() >= 2) { // TODO : doesn't work for 1 player
+                if (joueurs.length > 1) {
                     System.out.println("C'est au tour de " + joueur);
                 }
                 System.out.println("Il vous reste " + (nbTentatives - plateau.getNbTentatives()) + " tentatives"); // TODO : refactor
@@ -51,6 +52,11 @@ public class Partie {
             System.out.println("Vous gagnez " + plateau.getScore() + " points");
 
             scores.put(joueur, plateau.getScore());
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
         return scores;
     }
