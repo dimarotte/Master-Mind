@@ -1,7 +1,7 @@
 import java.util.EnumMap;
 
 public enum Couleur {
-    ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC;
+    ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC, MAGENTA,CYAN  ;
 
 
     // Affichage avec les couleurs ANSI
@@ -17,6 +17,8 @@ public enum Couleur {
         ansiMap.put(JAUNE, "\u001B[33m");
         ansiMap.put(NOIR, "\u001B[30m");
         ansiMap.put(BLANC, "\u001B[37m");
+        ansiMap.put(MAGENTA, "\u001B[35m");
+        ansiMap.put(CYAN, "\u001B[1;36m");
     }
 
     private static final EnumMap<Couleur, String> representationMap = new EnumMap<>(Couleur.class);
@@ -28,6 +30,8 @@ public enum Couleur {
         representationMap.put(JAUNE, "J");
         representationMap.put(NOIR, "N");
         representationMap.put(BLANC, "L");
+        representationMap.put(MAGENTA, "M");
+        representationMap.put(CYAN, "C");
     }
 
     private static final EnumMap<Couleur, String> representationNomMap = new EnumMap<>(Couleur.class);
@@ -39,6 +43,8 @@ public enum Couleur {
         representationNomMap.put(JAUNE, "Jaune");
         representationNomMap.put(NOIR, "Noir");
         representationNomMap.put(BLANC, "Blanc");
+        representationNomMap.put(MAGENTA, "Magenta");
+        representationNomMap.put(CYAN, "Cyan");
     }
 
     public String getAnsiString() {
