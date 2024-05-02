@@ -145,6 +145,9 @@ public class Menu {
         String choix;
         while (true) {
             choix = System.console().readLine().toUpperCase();
+            if (choix.equals("Q")) {
+                return null;
+            } else
             if (choix.length() != nbPions) {
                 System.out.println("Veuillez saisir " + nbPions + " couleurs.");
                 System.out.print("Choisissez " + nbPions + " couleurs : ");

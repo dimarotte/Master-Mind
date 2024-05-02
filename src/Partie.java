@@ -40,6 +40,16 @@ public class Partie {
 
 
                 Couleur[] combinaison = Menu.choisirCombinaison(nbCouleurs, nbPions);
+                if (combinaison == null) {
+                    System.out.println("La solutions était : " + plateau.solution());
+                    scores.put(joueur, 0);
+                    try {
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    return scores;
+                }
                 plateau.ajouterCombinaisonJoueur(new CombinaisonJoueur(combinaison));
             }
 
