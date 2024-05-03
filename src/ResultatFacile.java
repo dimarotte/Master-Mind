@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.EnumMap;
 
-public class ResultatFacile implements Resultat {
+public class ResultatFacile implements Resultat, Serializable {
 
     private static final String stringSeparteur = "  ";
 

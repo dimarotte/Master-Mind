@@ -1,7 +1,7 @@
 import java.util.EnumMap;
 
 public enum Couleur {
-    ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC, MAGENTA,CYAN  ;
+    ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC, MAGENTA, CYAN;
 
 
     // Affichage avec les couleurs ANSI

@@ -1,4 +1,6 @@
-public class ResultatDifficile implements Resultat {
+import java.io.Serializable;
+
+public class ResultatDifficile implements Resultat, Serializable {
     private int nbBienPlace;
     private int nbMalPlace;
 

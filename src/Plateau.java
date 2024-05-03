@@ -1,7 +1,8 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Plateau {
+public class Plateau implements Serializable {
 
     private CombinaisonSecrete combinaisonSecrete;
     private List<CombinaisonJoueur> combinaisonsJoueur;

@@ -1,34 +1,53 @@
+import java.io.Serializable;
 import java.util.HashMap;
 
 import static java.util.Objects.requireNonNull;
 
 
+public class Partie implements Serializable {
 
-public class Partie {
+    private final String[] joueurs;
+    private final Menu.DIFFICULTE difficulte;
+    private final int nbPions;
+    private final int nbCouleurs;
+    private final int nbTentatives;
 
-    private CombinaisonSecrete combinaisonSecrete;
-    private Menu.DIFFICULTE difficulte;
-    private String[] joueurs;
-    private int nbPions;
-    private int nbCouleurs;
-    private int nbTentatives;
+    private final CombinaisonSecrete combinaisonSecrete;
+    private final HashMap<String, Integer> scores;
+    private final HashMap<String, Plateau> plateaux;
+
+    public enum Status {
+        TERMINEE, QUITTEE, DEMANDE_SAUVEGARDE
+    }
 
 
     public Partie(String[] joueurs, Menu.DIFFICULTE difficulte, int nbPions, int nbCouleurs, int nbTentatives) {
         this.difficulte = requireNonNull(difficulte);
-        this.joueurs = joueurs;
+        this.joueurs = requireNonNull(joueurs);
         this.nbPions = nbPions;
         this.nbCouleurs = nbCouleurs;
         this.nbTentatives = nbTentatives;
 
-        combinaisonSecrete = new CombinaisonSecrete(nbPions, nbCouleurs);
+        this.combinaisonSecrete = new CombinaisonSecrete(nbPions, nbCouleurs);
+        this.scores = new HashMap<>();
+        this.plateaux = new HashMap<>();
     }
 
-    public HashMap<String, Integer> jouer() {
-        HashMap<String, Integer> scores = new HashMap<>();
+    public Status jouer() {
         for (String joueur : joueurs) {
-            Plateau plateau = new Plateau(difficulte, combinaisonSecrete);
-
+            Plateau plateau;
+            if (plateaux.containsKey(joueur)) {
+                // Le joueur a déjà joué
+                plateau = plateaux.get(joueur);
+                if (plateau.estGagne()) {
+                    System.out.println(joueur + " a déjà gagné");
+                    continue;
+                }
+            } else {
+                // Le joueur n'a pas encore joué
+                plateau = new Plateau(difficulte, combinaisonSecrete);
+                plateaux.put(joueur, plateau);
+            }
 
             while (plateau.getNbTentatives() < nbTentatives && !plateau.estGagne()) {
                 Menu.resetTerminal();
@@ -38,19 +57,20 @@ public class Partie {
                 System.out.println("Il vous reste " + (nbTentatives - plateau.getNbTentatives()) + " tentatives"); // TODO : refactor
                 plateau.afficherPlateau();
 
-
-                Couleur[] combinaison = Menu.choisirCombinaison(nbCouleurs, nbPions);
-                if (combinaison == null) {
+                RetourChoisirCombinaison retour = Menu.choisirCombinaison(nbCouleurs, nbPions);
+                if (retour.isQuitter()) {
                     System.out.println("La solutions était : " + plateau.solution());
-                    scores.put(joueur, 0);
                     try {
                         Thread.sleep(3000);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
-                    return scores;
+                    return Status.QUITTEE;
+                } else if (retour.isSauvegarder()) {
+                    return Status.DEMANDE_SAUVEGARDE;
                 }
-                plateau.ajouterCombinaisonJoueur(new CombinaisonJoueur(combinaison));
+
+                plateau.ajouterCombinaisonJoueur(retour.getCombinaisonJoueur());
             }
 
             // TODO : move to Menu or Gui class
@@ -68,6 +88,10 @@ public class Partie {
                 e.printStackTrace();
             }
         }
+        return Status.TERMINEE;
+    }
+
+    public HashMap<String, Integer> getScores() {
         return scores;
     }
 }

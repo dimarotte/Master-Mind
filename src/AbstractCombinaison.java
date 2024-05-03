@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.Arrays;
 
-public abstract class AbstractCombinaison {
+public abstract class AbstractCombinaison implements Serializable {
     public static final int NB_PIONS_MIN = 4;
     public static final int NB_PIONS_MAX = 5;
 

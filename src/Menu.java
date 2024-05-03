@@ -8,10 +8,6 @@ public class Menu {
         FACILE, DIFFICILE;
     }
 
-//    public static enum MODE_JEU {
-//        SOLO, MULTI;
-//    }
-
     public static int NB_PIONS_MIN = AbstractCombinaison.NB_PIONS_MIN;
     public static int NB_PIONS_MAX = AbstractCombinaison.NB_PIONS_MAX;
 
@@ -35,7 +31,7 @@ public class Menu {
         return choix;
     }
 
-    private static String saisirChaineNonVide() {
+    public static String saisirChaineNonVide() {
         String chaine = "";
         while (chaine.isEmpty()) {
             chaine = System.console().readLine();
@@ -55,14 +51,6 @@ public class Menu {
         int choix = saisirEntier(1, 2);
         return choix == 1 ? DIFFICULTE.FACILE : DIFFICULTE.DIFFICILE;
     }
-
-//    public static MODE_JEU menuModeJeu() {
-//        System.out.println("Choisissez le mode de jeu :");
-//        System.out.println("1 - Solo");
-//        System.out.println("2 - Multijoueur");
-//        int choix = saisirEntier(1, 2);
-//        return choix == 1 ? MODE_JEU.SOLO : MODE_JEU.MULTI;
-//    }
 
     public static int menuNbPions() {
         System.out.println("Choisissez le nombre de pions :");
@@ -130,7 +118,7 @@ public class Menu {
         return nomsJoueurs.toArray(new String[0]);
     }
 
-    public static Couleur[] choisirCombinaison(int nbCouleurs, int nbPions) {
+    public static RetourChoisirCombinaison choisirCombinaison(int nbCouleurs, int nbPions) {
         for (int i = 0; i < nbCouleurs; i++) {
             System.out.println(Couleur.values()[i].getShortRepresentation() + " - " + Couleur.values()[i].getAnsiString() + Couleur.values()[i].getNom() + Couleur.values()[i].getResetAnsiString());
         }
@@ -146,15 +134,15 @@ public class Menu {
         while (true) {
             choix = System.console().readLine().toUpperCase();
             if (choix.equals("Q")) {
-                return null;
-            } else
-            if (choix.length() != nbPions) {
+                return new RetourChoisirCombinaison(RetourChoisirCombinaison.Choix.QUITTER);
+            } else if (choix.equals("S")) {
+                return new RetourChoisirCombinaison(RetourChoisirCombinaison.Choix.SAUVEGARDER);
+            } else if (choix.length() != nbPions) {
                 System.out.println("Veuillez saisir " + nbPions + " couleurs.");
                 System.out.print("Choisissez " + nbPions + " couleurs : ");
             } else if (!couleursValide(choix, nbCouleurs)) {
                 System.out.println("Couleur non valide");
                 System.out.print("Choisissez " + nbPions + " couleurs : ");
-
             } else {
                 break;
             }
@@ -165,7 +153,7 @@ public class Menu {
             couleurs[i] = Couleur.fromShortRepresentation(String.valueOf(choix.charAt(i)));
         }
 
-        return couleurs;
+        return new RetourChoisirCombinaison(couleurs);
     }
 
     private static boolean couleursValide(String combinaisonLettre, int nbCouleurs) {
@@ -176,5 +164,36 @@ public class Menu {
             }
         }
         return true;
+    }
+}
+
+class RetourChoisirCombinaison {
+    Choix choix;
+    CombinaisonJoueur combinaisonJoueur;
+
+    enum Choix {
+        QUITTER, SAUVEGARDER, COULEURS;
+    }
+
+    public RetourChoisirCombinaison(Choix choix) {
+        this.choix = choix;
+        this.combinaisonJoueur = null;
+    }
+
+    public RetourChoisirCombinaison(Couleur[] couleurs) {
+        this.choix = Choix.COULEURS;
+        this.combinaisonJoueur = new CombinaisonJoueur(couleurs);
+    }
+
+    public CombinaisonJoueur getCombinaisonJoueur() {
+        return combinaisonJoueur;
+    }
+
+    public boolean isQuitter() {
+        return choix == Choix.QUITTER;
+    }
+
+    public boolean isSauvegarder() {
+        return choix == Choix.SAUVEGARDER;
     }
 }

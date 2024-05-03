@@ -1,8 +1,7 @@
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.HashMap;
+
+import static java.util.Objects.requireNonNull;
 
 
 public class Jeu {
@@ -14,13 +13,15 @@ public class Jeu {
     private int nbCouleurs = 6;
     private int nbTentatives = 10;
 
+    private static final String CHEMIN_SAUVEGARDES = "sauvegardes/";
+
 
     public Jeu() {
         scores = new HashMap<>();
     }
 
     private void updateScores(HashMap<String, Integer> scores) {
-        for (String joueur : scores.keySet()) {
+        for (String joueur : requireNonNull(scores).keySet()) {
             if (this.scores.containsKey(joueur)) {
                 this.scores.put(joueur, this.scores.get(joueur) + scores.get(joueur));
             } else {
@@ -32,23 +33,52 @@ public class Jeu {
     public void jouer() {
 
         boolean continuer = true;
+        Partie partie = null;
+        int suivant = 0;
+        int m = 0;
 
         while (continuer) {
             Menu.afficherScore(scores);
-            switch (Menu.afficherMenu()) {
+            if (suivant != 0) {
+                m = suivant;
+                suivant = 0;
+            } else {
+                m = Menu.afficherMenu();
+            }
+            switch (m) {
                 case 1: // Nouvelle partie
                     if (joueurs == null) {
                         joueurs = Menu.menuNomsJoueurs();
+                        for (String joueur : joueurs) {
+                            scores.put(joueur, 0);
+                        }
                     }
 
                     // Nouvelle partie
-                    Partie partie = new Partie(joueurs, difficulte, nbPions, nbCouleurs, nbTentatives);
-                    HashMap<String,Integer> score = partie.jouer();
-                    updateScores(score);
+                    if (partie == null) {
+                        partie = new Partie(joueurs, difficulte, nbPions, nbCouleurs, nbTentatives);
+                    }
+
+                    Partie.Status retour = partie.jouer();
+
+                    if (retour == Partie.Status.TERMINEE) {
+                        updateScores(partie.getScores());
+                        partie = null;
+                    } else if (retour == Partie.Status.DEMANDE_SAUVEGARDE) {
+                        sauvegarder(partie);
+
+                    } else if (retour == Partie.Status.QUITTEE) {
+                        // retour au menu
+                    }
                     break;
                 case 2: // Charger une partie
+                    partie = charger();
+                    if (partie != null) {
+                        suivant = 1;
+                    }
                     break;
                 case 3: // Sauvegarder la partie actuelle
+                    sauvegarder(null);
                     break;
                 case 4: // Paramètres de jeu
                     parametrer();
@@ -56,6 +86,7 @@ public class Jeu {
                 case 5: // Quitter
                     continuer = false;
                     break;
+                // case changer les joueurs
             }
         }
     }
@@ -68,25 +99,100 @@ public class Jeu {
     }
 
 
-//    public void sauvegarder(String nomSauvegarde) {
-//        // sauvegarder le plateau dans un fichier
-//
-//        try {
-//            FileOutputStream f = new FileOutputStream(new File(nomSauvegarde + ".txt"));
-//            ObjectOutputStream o = new ObjectOutputStream(f);
-//
-//            // Write objects to file
-//            o.writeObject(plateaux);
-//
-//            o.close();
-//            f.close();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
-//    }
+    public void sauvegarder(Partie partie) {
+        // sauvegarder le plateau dans un fichier
 
-    public void charger(String nomSauvegarde) {
+        System.out.print("Entrez le nom de la sauvegarde : ");
+        String nomSauvegarde = Menu.saisirChaineNonVide();
+
+        // Essayer creer le dossier sauvegardes
+        File dossier = new File(CHEMIN_SAUVEGARDES);
+        if (!dossier.exists()) {
+            dossier.mkdir();
+        }
+
+        try {
+            File file = new File(CHEMIN_SAUVEGARDES + nomSauvegarde);
+            FileOutputStream f = new FileOutputStream(file);
+            ObjectOutputStream o = new ObjectOutputStream(f);
+
+            o.writeObject(joueurs);
+
+            o.writeObject(difficulte);
+            o.writeObject(nbPions);
+            o.writeObject(nbCouleurs);
+            o.writeObject(nbTentatives);
+
+            o.writeObject(scores);
+            o.writeObject(partie);
+
+            o.close();
+            f.close();
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la sauvegarde");
+            e.printStackTrace();
+        }
+    }
+
+    public Partie charger() {
         // charger le plateau depuis un fichier
+        Menu.resetTerminal();
+        System.out.println("Liste des sauvegardes : ");
+        File dossier = new File(CHEMIN_SAUVEGARDES);
+        File[] fichiers = dossier.listFiles();
+        if (fichiers != null) {
+            for (File fichier : fichiers) {
+                System.out.printf("- %s%n", fichier.getName());
+            }
+        }
+
+        System.out.print("Vous pouvez entrer le chemin complet du fichier si il n'est pas dans le dossier sauvegardes (ex : /home/dimitry/partie1) : ");
+        System.out.println("Note: Entrez 'q' pour quitter");
+
+        System.out.print("Entrez le nom de la sauvegarde : ");
+
+        String nomSauvegarde = Menu.saisirChaineNonVide();
+        if (nomSauvegarde.equals("q")) {
+            return null;
+        }
+
+        Partie partie;
+
+        try {
+            File file = new File(CHEMIN_SAUVEGARDES + nomSauvegarde);
+            if (!file.exists()) {
+                // Essayer de charger le fichier depuis un chemin absolu
+                file = new File(nomSauvegarde);
+            }
+
+            if (!file.exists()) {
+                System.out.println("Fichier non trouvé");
+                return null;
+            }
+
+            FileInputStream fi = new FileInputStream(file);
+            ObjectInputStream oi = new ObjectInputStream(fi);
+
+            joueurs = (String[]) oi.readObject();
+            difficulte = (Menu.DIFFICULTE) oi.readObject();
+            nbPions = (int) oi.readObject();
+            nbCouleurs = (int) oi.readObject();
+            nbTentatives = (int) oi.readObject();
+
+            scores = (HashMap<String, Integer>) oi.readObject();
+            partie = (Partie) oi.readObject();
+
+            oi.close();
+            fi.close();
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Erreur lors du chargement de la sauvegarde");
+            e.printStackTrace();
+            return null;
+        }
+
+        System.out.println("Partie chargée");
+        System.out.println(scores);
+        return partie;
     }
 
 

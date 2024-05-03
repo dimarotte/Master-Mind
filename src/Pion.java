@@ -1,8 +1,9 @@
+import java.io.Serializable;
 import java.util.Random;
 
 import static java.util.Objects.requireNonNull;
 
-public class Pion {
+public class Pion implements Serializable {
     private Couleur couleur;
     private static Random random = new Random();
 
