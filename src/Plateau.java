@@ -4,16 +4,16 @@ import java.util.List;
 
 public class Plateau implements Serializable {
 
-    private CombinaisonSecrete combinaisonSecrete;
-    private List<CombinaisonJoueur> combinaisonsJoueur;
-    private List<Resultat> resultats;
-    private Menu.DIFFICULTE difficulte;
+    private final CombinaisonSecrete combinaisonSecrete;
+    private final List<CombinaisonJoueur> combinaisonsJoueur;
+    private final List<Resultat> resultats;
+    private final Menu.DIFFICULTE difficulte;
 
     public Plateau(Menu.DIFFICULTE difficulte, CombinaisonSecrete combinaisonSecrete) {
-        this.combinaisonSecrete = combinaisonSecrete;
-        combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier or Array
-        resultats = new ArrayList<>();
         this.difficulte = difficulte;
+        this.combinaisonSecrete = combinaisonSecrete;
+        this.combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier or Array
+        this.resultats = new ArrayList<>();
     }
 
     public void ajouterCombinaisonJoueur(CombinaisonJoueur combinaisonJoueur) {

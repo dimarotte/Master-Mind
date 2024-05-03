@@ -1,8 +1,8 @@
 import java.io.Serializable;
 
 public class ResultatDifficile implements Resultat, Serializable {
-    private int nbBienPlace;
-    private int nbMalPlace;
+    private final int nbBienPlace;
+    private final int nbMalPlace;
 
     public ResultatDifficile(int nbBienPlace, int nbMalPlace) {
         this.nbBienPlace = nbBienPlace;

@@ -35,17 +35,19 @@ public class Jeu {
         boolean continuer = true;
         Partie partie = null;
         int suivant = 0;
-        int m = 0;
+        int choix;
 
         while (continuer) {
             Menu.afficherScore(scores);
+
+            // permet de reprendre la partie en cours
             if (suivant != 0) {
-                m = suivant;
+                choix = suivant;
                 suivant = 0;
             } else {
-                m = Menu.afficherMenu();
+                choix = Menu.afficherMenu();
             }
-            switch (m) {
+            switch (choix) {
                 case 1: // Nouvelle partie
                     if (joueurs == null) {
                         joueurs = Menu.menuNomsJoueurs();

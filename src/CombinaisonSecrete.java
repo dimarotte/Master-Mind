@@ -1,3 +1,4 @@
+import static java.util.Objects.requireNonNull;
 
 public class CombinaisonSecrete extends AbstractCombinaison {
 
@@ -14,7 +15,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
                 nbBienPlace++;
-            } else if (contientPion(combinaisonJoueur,i)) {
+            } else if (contientPion(combinaisonJoueur, i)) {
                 nbMalPlace++;
             }
         }
@@ -26,7 +27,7 @@ public class CombinaisonSecrete extends AbstractCombinaison {
         for (int i = 0; i < pions.length; i++) {
             if (pions[i].equals(combinaisonJoueur.getPion(i))) {
                 resultats[i] = ResultatFacile.RESULTAT_PION.BIEN_PLACE;
-            } else if (contientPion(combinaisonJoueur,i)) {
+            } else if (contientPion(combinaisonJoueur, i)) {
                 resultats[i] = ResultatFacile.RESULTAT_PION.MAL_PLACE;
             } else {
                 resultats[i] = ResultatFacile.RESULTAT_PION.NON_PLACE;
@@ -36,28 +37,19 @@ public class CombinaisonSecrete extends AbstractCombinaison {
     }
 
     public Resultat comparer(CombinaisonJoueur combinaisonJoueur, Menu.DIFFICULTE difficulte) {
+        requireNonNull(combinaisonJoueur);
         if (difficulte == Menu.DIFFICULTE.FACILE) {
             return comparerFacile(combinaisonJoueur);
-        }
-        else {
+        } else {
             return comparerDifficile(combinaisonJoueur);
         }
     }
 
-    // public boolean contientPion(Pion pion) {
-    //     for (Pion p : pions) {
-    //         if (p != null && p.equals(pion)) {
-    //             return true;
-    //         }
-    //     }
-    //     return false;
-    // }
-
     public boolean contientPion(CombinaisonJoueur combinaisonJoueur, int index) {
         for (int i = 0; i < pions.length; i++) {
-            if (pions[i] != null && pions[i].equals(combinaisonJoueur.getPion(index)) && !pions[i].equals(combinaisonJoueur.getPion(i)) ) {
+            if (pions[i] != null && pions[i].equals(combinaisonJoueur.getPion(index)) && !pions[i].equals(combinaisonJoueur.getPion(i))) {
                 for (int j = 0; j < index; j++) {
-                    if(combinaisonJoueur.getPion(index).getCouleur() == combinaisonJoueur.getPion(j).getCouleur() && contientPion(combinaisonJoueur, j)) {
+                    if (combinaisonJoueur.getPion(index).getCouleur() == combinaisonJoueur.getPion(j).getCouleur() && contientPion(combinaisonJoueur, j)) {
                         return false;
                     }
                 }
