@@ -59,12 +59,6 @@ public class Partie implements Serializable {
 
                 RetourChoisirCombinaison retour = Menu.choisirCombinaison(nbCouleurs, nbPions);
                 if (retour.isQuitter()) {
-                    System.out.println("La solutions était : " + plateau.solution());
-                    try {
-                        Thread.sleep(3000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
                     return Status.QUITTEE;
                 } else if (retour.isSauvegarder()) {
                     return Status.DEMANDE_SAUVEGARDE;
@@ -79,9 +73,9 @@ public class Partie implements Serializable {
             } else {
                 System.out.println("Dommage la solutions était : " + plateau.solution());
             }
-            System.out.println("Vous gagnez " + plateau.getScore() + " points");
+            System.out.println("Vous gagnez " + plateau.getScore(nbTentatives) + " points");
 
-            scores.put(joueur, plateau.getScore());
+            scores.put(joueur, plateau.getScore(nbTentatives));
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {

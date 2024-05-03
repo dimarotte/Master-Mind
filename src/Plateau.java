@@ -72,8 +72,8 @@ public class Plateau implements Serializable {
         return combinaisonSecrete.afficher();
     }
 
-    public int getScore() {
-        return combinaisonsJoueur.size();
+    public int getScore(int nbTentatives) {
+        return nbTentatives-combinaisonsJoueur.size();
     }
 
     public int getNbTentatives() {

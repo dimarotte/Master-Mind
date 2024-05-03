@@ -77,4 +77,9 @@ public abstract class AbstractCombinaison implements Serializable {
         return sb.toString();
 
     }
+
+    public Pion getPion(int position) {
+        verifierPosition(position);
+        return pions[position];
+    }
 }
