@@ -47,15 +47,29 @@ public class CombinaisonSecrete extends AbstractCombinaison {
 
     public boolean contientPion(CombinaisonJoueur combinaisonJoueur, int index) {
         for (int i = 0; i < pions.length; i++) {
-            if (pions[i] != null && pions[i].equals(combinaisonJoueur.getPion(index)) && !pions[i].equals(combinaisonJoueur.getPion(i))) {
-                for (int j = 0; j < index; j++) {
+            if (pions[i] != null && pions[i].equals(combinaisonJoueur.getPion(index)) && !pions[i].equals(combinaisonJoueur.getPion(i))) { // On vérifie que ce pion n'est pas deja bien placé
+                int nbrApparu = 0;
+                for (int j = 0; j < index; j++) { // On parcourt les pions déjà comparés
                     if (combinaisonJoueur.getPion(index).getCouleur() == combinaisonJoueur.getPion(j).getCouleur() && contientPion(combinaisonJoueur, j)) {
-                        return false;
+                        nbrApparu++; // On compte le nombre de fois que le pion est apparu avant
+                        if (nbrApparu >= nbrApparition(combinaisonJoueur.getPion(index))) {
+                            return false;  // Si le nombre d'apparition du pion est atteint, on ne le compte pas
+                        }
                     }
                 }
                 return true;
             }
         }
         return false;
+    }
+
+    public int nbrApparition(Pion pion) {
+        int nbrApparition = 0;
+        for (Pion p : pions) {
+            if (p.equals(pion)) {
+                nbrApparition++;
+            }
+        }
+        return nbrApparition;
     }
 }
