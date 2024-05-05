@@ -3,7 +3,9 @@ import java.util.HashMap;
 
 import static java.util.Objects.requireNonNull;
 
-
+/**
+ * Cette classe contient les méthodes pour jouer une partie.
+ */
 public class Partie implements Serializable {
 
     private final String[] joueurs;
@@ -16,11 +18,22 @@ public class Partie implements Serializable {
     private final HashMap<String, Integer> scores;
     private final HashMap<String, Plateau> plateaux;
 
+    /**
+     * Enumération des différents états d'une partie.
+     */
     public enum Status {
         TERMINEE, QUITTEE, DEMANDE_SAUVEGARDE
     }
 
-
+    /**
+     * Constructeur de la classe Partie.
+     *
+     * @param joueurs      Les joueurs de la partie
+     * @param difficulte   La difficulté de la partie
+     * @param nbPions      Le nombre de pions de la combinaison
+     * @param nbCouleurs   Le nombre de couleurs de la combinaison
+     * @param nbTentatives Le nombre de tentatives maximum
+     */
     public Partie(String[] joueurs, Menu.DIFFICULTE difficulte, int nbPions, int nbCouleurs, int nbTentatives) {
         this.difficulte = requireNonNull(difficulte);
         this.joueurs = requireNonNull(joueurs);
@@ -33,6 +46,11 @@ public class Partie implements Serializable {
         this.plateaux = new HashMap<>();
     }
 
+    /**
+     * Méthode pour jouer une partie.
+     *
+     * @return L'état de la partie
+     */
     public Status jouer() {
         for (String joueur : joueurs) {
             Plateau plateau;
@@ -85,6 +103,11 @@ public class Partie implements Serializable {
         return Status.TERMINEE;
     }
 
+    /**
+     * Méthode pour récupérer les scores des joueurs.
+     *
+     * @return Les scores des joueurs
+     */
     public HashMap<String, Integer> getScores() {
         return scores;
     }

@@ -2,9 +2,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Classe Menu
+ * <p>
+ * Cette classe contient les méthodes pour afficher les menus et récupérer les
+ * choix de l'utilisateur.
+ * <p>
+ * Elle contient également les constantes pour les paramètres de jeu.
+ */
 public class Menu {
 
-    public static enum DIFFICULTE {
+    public enum DIFFICULTE {
         FACILE, DIFFICILE;
     }
 
@@ -17,6 +25,13 @@ public class Menu {
     public static int NB_TENTATIVES_MAX_MIN = 1;
     public static int NB_TENTATIVES_MAX_MAX = 20;
 
+    /**
+     * Affiche un menu pour choisir un entier entre min et max.
+     *
+     * @param min La valeur minimale
+     * @param max La valeur maximale
+     * @return L'entier choisi par l'utilisateur
+     */
     private static int saisirEntier(int min, int max) {
         int choix = -1;
         while (choix < min || choix > max) {
@@ -31,6 +46,11 @@ public class Menu {
         return choix;
     }
 
+    /**
+     * Affiche un menu pour choisir une chaîne non vide.
+     *
+     * @return La chaîne saisie par l'utilisateur
+     */
     public static String saisirChaineNonVide() {
         String chaine = "";
         while (chaine.isEmpty()) {
@@ -39,6 +59,9 @@ public class Menu {
         return chaine;
     }
 
+    /**
+     * Réinitialise le terminal
+     */
     public static void resetTerminal() {
         System.out.println("\n\n\n");
         System.out.print("\033[H\033[2J");
@@ -167,6 +190,13 @@ public class Menu {
     }
 }
 
+/**
+ * Cette classe est utilisée pour retourner le choix de l'utilisateur lorsqu'il
+ * doit choisir une combinaison.
+ *
+ * Elle peut contenir un choix de combinaison, ou indiquer que l'utilisateur veut
+ * quitter ou sauvegarder la partie.
+ */
 class RetourChoisirCombinaison {
     Choix choix;
     CombinaisonJoueur combinaisonJoueur;

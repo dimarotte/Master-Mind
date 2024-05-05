@@ -3,7 +3,9 @@ import java.util.HashMap;
 
 import static java.util.Objects.requireNonNull;
 
-
+/**
+ * Classe principale du jeu
+ */
 public class Jeu {
 
     private String[] joueurs;
@@ -20,6 +22,11 @@ public class Jeu {
         scores = new HashMap<>();
     }
 
+    /**
+     * Met à jour les scores des joueurs
+     *
+     * @param scores les scores à ajouter
+     */
     private void updateScores(HashMap<String, Integer> scores) {
         for (String joueur : requireNonNull(scores).keySet()) {
             if (this.scores.containsKey(joueur)) {
@@ -30,11 +37,14 @@ public class Jeu {
         }
     }
 
+    /**
+     * Lance le jeu
+     */
     public void jouer() {
 
         boolean continuer = true;
         Partie partie = null;
-        int suivant = 0;
+        int suivant = 0; //TODO utilse un flag pour reprendre la partie en cours
         int choix;
 
         while (continuer) {
@@ -88,11 +98,14 @@ public class Jeu {
                 case 5: // Quitter
                     continuer = false;
                     break;
-                // case changer les joueurs
+                //TODO cas changer les joueurs
             }
         }
     }
 
+    /**
+     * Permet de paramétrer la partie
+     */
     private void parametrer() {
         difficulte = Menu.menuDifficulte();
         nbPions = Menu.menuNbPions();
@@ -101,6 +114,11 @@ public class Jeu {
     }
 
 
+    /**
+     * Sauvegarde la partie dans un fichier
+     *
+     * @param partie la partie à sauvegarder
+     */
     public void sauvegarder(Partie partie) {
         // sauvegarder le plateau dans un fichier
 
@@ -136,6 +154,11 @@ public class Jeu {
         }
     }
 
+    /**
+     * Charge une partie depuis un fichier
+     *
+     * @return la partie chargée
+     */
     public Partie charger() {
         // charger le plateau depuis un fichier
         Menu.resetTerminal();
@@ -197,7 +220,9 @@ public class Jeu {
         return partie;
     }
 
-
+    /**
+     * Fonction principale
+     */
     public static void main(String[] args) {
         new Jeu().jouer();
     }

@@ -1,5 +1,8 @@
 import java.util.EnumMap;
 
+/**
+ * Représente les couleurs possibles pour les pions
+ */
 public enum Couleur {
     ROUGE, VERT, BLEU, JAUNE, NOIR, BLANC, MAGENTA, CYAN;
 

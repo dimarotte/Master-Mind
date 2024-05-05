@@ -2,6 +2,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Cette classe représente le plateau de jeu.
+ */
 public class Plateau implements Serializable {
 
     private final CombinaisonSecrete combinaisonSecrete;
@@ -9,6 +12,12 @@ public class Plateau implements Serializable {
     private final List<Resultat> resultats;
     private final Menu.DIFFICULTE difficulte;
 
+    /**
+     * Constructeur de la classe Plateau.
+     *
+     * @param difficulte         La difficulté de la partie
+     * @param combinaisonSecrete La combinaison secrète
+     */
     public Plateau(Menu.DIFFICULTE difficulte, CombinaisonSecrete combinaisonSecrete) {
         this.difficulte = difficulte;
         this.combinaisonSecrete = combinaisonSecrete;
@@ -16,11 +25,19 @@ public class Plateau implements Serializable {
         this.resultats = new ArrayList<>();
     }
 
+    /**
+     * Ajoute une combinaison du joueur et compare avec la combinaison secrète.
+     *
+     * @param combinaisonJoueur La combinaison du joueur
+     */
     public void ajouterCombinaisonJoueur(CombinaisonJoueur combinaisonJoueur) {
         combinaisonsJoueur.add(combinaisonJoueur);
         resultats.add(combinaisonSecrete.comparer(combinaisonJoueur, difficulte));
     }
 
+    /**
+     * Affiche le plateau de jeu dans le terminal en ASCII.
+     */
     public void afficherPlateau() {
 
         int longueurCombinaison;
@@ -59,6 +76,11 @@ public class Plateau implements Serializable {
         System.out.println("─╯");
     }
 
+    /**
+     * Vérifie si le joueur a gagné.
+     *
+     * @return Vrai si le joueur a gagné, faux sinon
+     */
     public boolean estGagne() {
         for (AbstractCombinaison combinaisonJoueur : combinaisonsJoueur) {
             if (combinaisonSecrete.equals(combinaisonJoueur)) {
@@ -68,14 +90,30 @@ public class Plateau implements Serializable {
         return false;
     }
 
+    /**
+     * Retourne la solution de la partie.
+     *
+     * @return La solution de la partie
+     */
     public String solution() {
         return combinaisonSecrete.afficher();
     }
 
+    /**
+     * Retourne le score du joueur.
+     *
+     * @param nbTentatives Le nombre de tentatives
+     * @return Le score du joueur
+     */
     public int getScore(int nbTentatives) {
-        return nbTentatives-combinaisonsJoueur.size();
+        return nbTentatives - combinaisonsJoueur.size();
     }
 
+    /**
+     * Retourne le nombre de tentatives du joueur.
+     *
+     * @return Le nombre de tentatives du joueur
+     */
     public int getNbTentatives() {
         return combinaisonsJoueur.size();
     }

@@ -1,22 +1,29 @@
 import java.io.Serializable;
 import java.util.Arrays;
 
+/**
+ * Classe abstraite représentant une combinaison
+ */
 public abstract class AbstractCombinaison implements Serializable {
     public static final int NB_PIONS_MIN = 4;
     public static final int NB_PIONS_MAX = 5;
 
     protected Pion[] pions;
 
+    /**
+     * Constructeur
+     *
+     * @param longueur le nombre de pions de la combinaison
+     */
     public AbstractCombinaison(int longueur) {
         verifierLongueur(longueur);
         pions = new Pion[longueur];
     }
 
     /**
-     * Verifies the length of the combination.
+     * Vérifie que la longueur est comprise entre NB_PIONS_MIN et NB_PIONS_MAX
      *
-     * @param longueur the length of the combination
-     * @throws IllegalArgumentException if the length is not within the valid range
+     * @param longueur
      */
     private static void verifierLongueur(int longueur) {
         if (longueur < NB_PIONS_MIN || longueur > NB_PIONS_MAX) {
@@ -25,6 +32,11 @@ public abstract class AbstractCombinaison implements Serializable {
         }
     }
 
+    /**
+     * Vérifie que la position est valide dans le tableau de pions
+     *
+     * @param position
+     */
     protected void verifierPosition(int position) {
         if (position < 0 || position >= pions.length) {
             throw new IllegalArgumentException("La position doit être comprise entre 0 et " + (pions.length - 1));

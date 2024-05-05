@@ -1,6 +1,10 @@
 import java.io.Serializable;
 import java.util.EnumMap;
 
+/**
+ * Cette classe représente le résultat d'une comparaison entre deux combinaisons de pions.
+ * La difficulté est facile : on affiche un symbole pour chaque pion bien/mal/non placé.
+ */
 public class ResultatFacile implements Resultat, Serializable {
 
     private static final String stringSeparteur = "  ";
@@ -27,7 +31,7 @@ public class ResultatFacile implements Resultat, Serializable {
 
     private static final String ANSI_RESET = "\u001B[0m"; //TODO : à mettre dans Couleur
 
-    private RESULTAT_PION[] resultats;
+    private final RESULTAT_PION[] resultats;
 
     public ResultatFacile(RESULTAT_PION[] resultats) {
         this.resultats = resultats;
