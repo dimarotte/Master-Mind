@@ -21,7 +21,7 @@ public class Plateau implements Serializable {
     public Plateau(Menu.DIFFICULTE difficulte, CombinaisonSecrete combinaisonSecrete) {
         this.difficulte = difficulte;
         this.combinaisonSecrete = combinaisonSecrete;
-        this.combinaisonsJoueur = new ArrayList<>(); // TODO : LinkedList ou ArrayList ? justifier or Array
+        this.combinaisonsJoueur = new ArrayList<>();
         this.resultats = new ArrayList<>();
     }
 

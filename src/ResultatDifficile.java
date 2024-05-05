@@ -14,7 +14,7 @@ public class ResultatDifficile implements Resultat, Serializable {
     }
 
     public String afficher() {
-        return "B : " + nbBienPlace + " M : " + nbMalPlace; //TODO : améliorer l'affichage
+        return "B : " + nbBienPlace + " M : " + nbMalPlace;
     }
 
     public int longueurTexte() {

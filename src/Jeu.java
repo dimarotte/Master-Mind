@@ -98,7 +98,6 @@ public class Jeu {
                 case 5: // Quitter
                     continuer = false;
                     break;
-                //TODO cas changer les joueurs
             }
         }
     }

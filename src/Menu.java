@@ -149,8 +149,6 @@ public class Menu {
         System.out.println("S : Sauvegarder la partie");
         System.out.println("Q : Quitter la partie");
 
-        // TODO : Améliorer l'affichage en faisant 2/3 colonnes
-
         System.out.print("Choisissez " + nbPions + " couleurs : ");
 
         String choix;

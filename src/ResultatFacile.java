@@ -29,7 +29,7 @@ public class ResultatFacile implements Resultat, Serializable {
         couleur.put(RESULTAT_PION.NON_PLACE, "\033[1;31m");
     }
 
-    private static final String ANSI_RESET = "\u001B[0m"; //TODO : à mettre dans Couleur
+    private static final String ANSI_RESET = "\u001B[0m";
 
     private final RESULTAT_PION[] resultats;
 

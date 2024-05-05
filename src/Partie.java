@@ -85,7 +85,6 @@ public class Partie implements Serializable {
                 plateau.ajouterCombinaisonJoueur(retour.getCombinaisonJoueur());
             }
 
-            // TODO : move to Menu or Gui class
             if (plateau.estGagne()) {
                 System.out.println("Felicitations, vous avez trouvé la solution !");
             } else {
