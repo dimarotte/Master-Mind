@@ -23,7 +23,7 @@ public abstract class AbstractCombinaison implements Serializable {
     /**
      * Vérifie que la longueur est comprise entre NB_PIONS_MIN et NB_PIONS_MAX
      *
-     * @param longueur
+     * @param longueur la longueur à vérifier
      */
     private static void verifierLongueur(int longueur) {
         if (longueur < NB_PIONS_MIN || longueur > NB_PIONS_MAX) {
@@ -35,7 +35,7 @@ public abstract class AbstractCombinaison implements Serializable {
     /**
      * Vérifie que la position est valide dans le tableau de pions
      *
-     * @param position
+     * @param position la position à vérifier
      */
     protected void verifierPosition(int position) {
         if (position < 0 || position >= pions.length) {
