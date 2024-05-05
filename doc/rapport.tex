@@ -1,34 +1,87 @@
-\documentclass{article}
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{tikz}
-\begin{document}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{svg}
 
-    \title{Master Mind}
-    \author{MAROTTE Dimitry,GIRARD Jules}
-    \date{2024}
+
+\title{Master Mind: Conception et Architecture}
+\author{MAROTTE Dimitry, GIRARD Jules}
+\date{2024}
+
+\begin{document}
 
     \maketitle
 
+    \tableofcontents
+
 
     \section{Introduction}\label{sec:introduction}
-    Le Master Mind est un jeu où un joueur doit deviner une combinaison de couleurs générer aléatoirement.
-    Le joueur a un nombre limité d'essais pour trouver la combinaison.
-    À chaque essai, l'ordinateur indique le nombre de couleurs bien placées et le nombre de couleurs mal placées.
-    Le joueur doit donc déduire la combinaison cachée en fonction des indications données par l'ordinateur.
+    Master Mind est un jeu de réflexion classique où un joueur doit deviner une séquence de couleurs générée aléatoirement.
+    Le joueur dispose d'un nombre limité de tentatives pour identifier cette combinaison.
+    Après chaque tentative, le système fournit des indices sur le nombre de couleurs correctes et bien placées ainsi que sur celles qui sont correctes mais mal placées.
+    Ces indices aident le joueur à déduire progressivement la combinaison secrète.
 
 
-    \section{Choix architecturaux}\label{sec:choix-architecturaux}
+    \section{Choix Architecturaux}\label{sec:choix-architecturaux}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.1\textwidth]{assets/src1}
+        \caption{Diagramme de classes UML}
+        \label{fig:uml}
+    \end{figure}
 
     \subsection{Classes abstraites}\label{subsec:classes-abstraites}
-    Nous avons choisi de créer une classe abstraite \texttt{AbstractCombinaison} qui contient les méthodes communes à toutes les combinaisons.
-    Nous avons choisi de rendre cette classe abstraite, car il n'est pas possible de créer une combinaison sans préciser à qui elle appartient (CombinaisonJoueur ou CombinaisonSecrete).
-    L'héritage permet de factoriser le code commun aux deux classes filles.
+
+    Pour structurer notre code, nous avons créé la classe abstraite \texttt{AbstractCombinaison}.
+    Cette classe centralise les méthodes utilisées par toutes les combinaisons de couleurs, qu'elles appartiennent au joueur ou soient secrètes.
+    L'abstraction empêche l'instanciation directe, garantissant que chaque combinaison soit spécifiquement attribuée à une catégorie (joueur ou secrète), facilitant ainsi la maintenance et l'évolution du code grâce à l'héritage.
 
     \subsection{Interface}\label{subsec:interface}
-    Nous avons choisi de créer une interface \texttt{Resultat} qui contient les méthodes qui devront être implémentées par tout objet qui représente un résultat de comparaison entre deux combinaisons.
-    Aucun code ne sera en commun entre les résultats Facile et Difficile, c'est pourquoi nous avons choisi une interface plutôt qu'une classe abstraite.
+
+    Nous avons introduit l'interface \texttt{Resultat} pour définir les méthodes requises pour tout objet qui gère les résultats d'une comparaison entre deux combinaisons.
+    Choisir une interface plutôt qu'une classe abstraite permet d'assurer que différentes implémentations ne partagent aucun code de base, ce qui est approprié puisque les logiques des modes Facile et Difficile diffèrent significativement.
+    En effet, le mode Facile indique pour chaque pion si celui-ci est bien placé ou si la couleur est correcte mais mal placée, tandis que le mode Difficile ne fournit que le nombre mal placé et bien placé sans préciser lesquels.
 
     \subsection{Menu}\label{subsec:menu}
-    Nous avons choisi de créer une classe \texttt{Menu} qui permet de gérer l'affichage du menu et la saisie des choix de l'utilisateur en effectuant des verification à chaque saisie.
-    Cette classe permet de séparer la gestion de l'affichage et de la saisie des choix de l'utilisateur du reste du code.
+
+    La classe \texttt{Menu} a été conçue pour gérer l'interface utilisateur du jeu.
+    Elle prend en charge l'affichage des options et la gestion des entrées de l'utilisateur, en s'assurant que chaque choix est validé avant de procéder.
+    Cette séparation claire entre l'interface utilisateur et la logique de jeu améliore la lisibilité et la maintenabilité du code et pourrait faciliter le développement d'une interface graphique.
+
+    \subsection{Système de sauvegarde}\label{subsec:systeme-de-sauvegarde}
+
+    Pour implementer le système de sauvegarde, nous avons choisi d'utiliser le système proposé par Java, c'est-à-dire la sérialisation.
+    Pour cela, nous avons implementer l'interface \texttt{Serializable} dans les classes qui doivent être sauvegardées.
+    Comme la classe \texttt{Partie} pour sauvegarder la partie en cours ou encore la classe \texttt{CombinaisonSecrete} pour sauvegarder la combinaison secrète.
+    Ainsi les objets de ces classes peuvent être sauvegardés et rechargés dans des fichiers à l'aide des méthodes \texttt{sauvegarder()} et \texttt{charger()} de la classe \texttt{Jeu}.
+    Lors de la sauvegarde sont sauvegardés :
+    \begin{itemize}
+        \item La combinaison secrète
+        \item Les scores des joueurs
+        \item Les plateaux de jeu de chaque joueur pour la partie en cours
+        \item Les paramètres de jeu (nombre de pions, nombre de tentatives, nombre de couleurs)
+    \end{itemize}
+
+
+    \section{Parametres de jeu}\label{sec:mode-de-jeu}
+
+    Nous avons implémenté deux modes de difficulté pour le jeu Master Mind: Facile et Difficile. Voir \ref{subsec:interface} pour plus de détails.
+    En plus du choix des difficultés, il est possible de choisir le nombre de pions pour une combinaison (entre 4 et 6), le nombre de tentatives autorisées (entre 10 et 12) et le nombre de couleurs disponibles (entre 6 et 8).
+    Ces paramètres sont définis dans la classe \texttt{MasterMind} et peuvent être modifiés facilement pendant la partie en se rendant dans le menu Paramètres.
+
+
+    \section{Multi-joueurs}\label{sec:multi-joueur}
+
+    Nous avons implémenté un mode solo et un mode multi-joueur.
+    Dans le mode solo, le joueur doit deviner une combinaison secrète générée aléatoirement.
+    Dans le mode multi-joueur, qui peut être joué sans limites de joueurs, chaque joueur tour à tour doit deviner la combinaison secrète.
+    Le joueur qui trouve la combinaison secrète avec le moins de tentatives gagne le plus de points.
 
 \end{document}
