@@ -2,21 +2,33 @@
 \usepackage{tikz}
 \begin{document}
 
-\title{Master Mind}
-\author{MAROTTE Dimitry,GIRARD Jules}
-\date{2024}
+    \title{Master Mind}
+    \author{MAROTTE Dimitry,GIRARD Jules}
+    \date{2024}
 
-\maketitle
-\section{Introduction}
-Le Master Mind est un jeu où un joueur doit deviner une combinaison de couleurs générer aléatoirement. Le joueur a un nombre limité d'essais pour trouver la combinaison. À chaque essai, l'ordinateur indique le nombre de couleurs bien placées et le nombre de couleurs mal placées. Le joueur doit donc déduire la combinaison cachée en fonction des indications données par l'ordinateur.
+    \maketitle
 
-\section{Choix architecturaux}
 
-\subsection{classes abstraites}
-Nous avons choisi de créer une classe abstraite \texttt{AbstractCombinaison} qui contient les méthodes communes à toutes les combinaisons. Nous avons choisi de rendre cette classe abstraite car il n'est pas possible de créer une combinaison sans préciser à qui elle appartient (CombinaisonJoueur ou CombinaisonSecrete). L'héritage permet de factoriser le code commun aux deux classes filles.
+    \section{Introduction}\label{sec:introduction}
+    Le Master Mind est un jeu où un joueur doit deviner une combinaison de couleurs générer aléatoirement.
+    Le joueur a un nombre limité d'essais pour trouver la combinaison.
+    À chaque essai, l'ordinateur indique le nombre de couleurs bien placées et le nombre de couleurs mal placées.
+    Le joueur doit donc déduire la combinaison cachée en fonction des indications données par l'ordinateur.
 
-\subsection{interface}
-Nous avons choisi de créer une interface \texttt{Resultat} qui contient les méthodes qui devront être implémentées par tout objet qui représente un résultat de comparaison entre deux combinaisons. Aucun code sera en commun entre les résultats Facile et Difficile, c'est pourquoi nous avons choisi une interface plutôt qu'une classe abstraite.
 
-\subsection{menu}
-Nous avons choisi de créer une classe \texttt{Menu} qui permet de gérer l'affichage du menu et la saisie des choix de l'utilisateur en effectuant des verification à chaque saisie. Cette classe permet de séparer la gestion de l'affichage et de la saisie des choix de l'utilisateur du reste du code.
+    \section{Choix architecturaux}\label{sec:choix-architecturaux}
+
+    \subsection{Classes abstraites}\label{subsec:classes-abstraites}
+    Nous avons choisi de créer une classe abstraite \texttt{AbstractCombinaison} qui contient les méthodes communes à toutes les combinaisons.
+    Nous avons choisi de rendre cette classe abstraite, car il n'est pas possible de créer une combinaison sans préciser à qui elle appartient (CombinaisonJoueur ou CombinaisonSecrete).
+    L'héritage permet de factoriser le code commun aux deux classes filles.
+
+    \subsection{Interface}\label{subsec:interface}
+    Nous avons choisi de créer une interface \texttt{Resultat} qui contient les méthodes qui devront être implémentées par tout objet qui représente un résultat de comparaison entre deux combinaisons.
+    Aucun code ne sera en commun entre les résultats Facile et Difficile, c'est pourquoi nous avons choisi une interface plutôt qu'une classe abstraite.
+
+    \subsection{Menu}\label{subsec:menu}
+    Nous avons choisi de créer une classe \texttt{Menu} qui permet de gérer l'affichage du menu et la saisie des choix de l'utilisateur en effectuant des verification à chaque saisie.
+    Cette classe permet de séparer la gestion de l'affichage et de la saisie des choix de l'utilisateur du reste du code.
+
+\end{document}
